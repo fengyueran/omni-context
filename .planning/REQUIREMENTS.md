@@ -86,39 +86,39 @@
 
 | 需求 | 阶段 | 状态 |
 |-------------|-------|--------|
-| MODL-01 | 待映射 | Pending |
-| MODL-02 | 待映射 | Pending |
-| MODL-03 | 待映射 | Pending |
-| MODL-04 | 待映射 | Pending |
-| IMPT-01 | 待映射 | Pending |
-| IMPT-02 | 待映射 | Pending |
-| IMPT-03 | 待映射 | Pending |
-| IMPT-04 | 待映射 | Pending |
-| CNFL-01 | 待映射 | Pending |
-| CNFL-02 | 待映射 | Pending |
-| CNFL-03 | 待映射 | Pending |
-| CNFL-04 | 待映射 | Pending |
-| ADPT-01 | 待映射 | Pending |
-| ADPT-02 | 待映射 | Pending |
-| ADPT-03 | 待映射 | Pending |
-| ADPT-04 | 待映射 | Pending |
-| SYNC-01 | 待映射 | Pending |
-| SYNC-02 | 待映射 | Pending |
-| SYNC-03 | 待映射 | Pending |
-| SYNC-04 | 待映射 | Pending |
-| SYNC-05 | 待映射 | Pending |
-| SYNC-06 | 待映射 | Pending |
-| SYNC-07 | 待映射 | Pending |
-| SYNC-08 | 待映射 | Pending |
-| MCP-01 | 待映射 | Pending |
-| MCP-02 | 待映射 | Pending |
-| SCOPE-01 | 待映射 | Pending |
-| SCOPE-02 | 待映射 | Pending |
+| MODL-01 | Phase 1 | Pending |
+| MODL-02 | Phase 4 | Pending |
+| MODL-03 | Phase 1 | Pending |
+| MODL-04 | Phase 3 | Pending |
+| IMPT-01 | Phase 2 | Pending |
+| IMPT-02 | Phase 2 | Pending |
+| IMPT-03 | Phase 2 | Pending |
+| IMPT-04 | Phase 2 | Pending |
+| CNFL-01 | Phase 2 | Pending |
+| CNFL-02 | Phase 2 | Pending |
+| CNFL-03 | Phase 3 | Pending |
+| CNFL-04 | Phase 2 | Pending |
+| ADPT-01 | Phase 3 | Pending |
+| ADPT-02 | Phase 3 | Pending |
+| ADPT-03 | Phase 3 | Pending |
+| ADPT-04 | Phase 5 | Pending |
+| SYNC-01 | Phase 4 | Pending |
+| SYNC-02 | Phase 4 | Pending |
+| SYNC-03 | Phase 4 | Pending |
+| SYNC-04 | Phase 4 | Pending |
+| SYNC-05 | Phase 4 | Pending |
+| SYNC-06 | Phase 4 | Pending |
+| SYNC-07 | Phase 4 | Pending |
+| SYNC-08 | Phase 4 | Pending |
+| MCP-01 | Phase 5 | Pending |
+| MCP-02 | Phase 5 | Pending |
+| SCOPE-01 | Phase 1 | Pending |
+| SCOPE-02 | Phase 1 | Pending |
 
 **覆盖情况：**
 - v1 需求总数：28
-- 已映射到阶段：0
-- 未映射：28 ⚠️
+- 已映射到阶段：28
+- 未映射：0 ✅
 
 ---
 *需求定义完成：2026-04-14*
