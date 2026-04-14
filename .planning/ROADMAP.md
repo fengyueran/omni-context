@@ -29,7 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. 用户可以生成并持久化 lockfile，用于固定一次解析所采用的模块版本和结果。
   3. 用户可以按 `global` 与 `project` 作用域安装或启用模块，而不需要维护两套配置格式。
   4. 用户可以针对 `Codex CLI` 或 `Cursor` 单独启用或禁用某个模块。
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] `01-01-PLAN.md` — 建立 workspace 与 canonical model 合同，固定能力包、工件图、stable ID、ownership 与 support level 基线
+- [ ] `01-02-PLAN.md` — 定义统一 manifest / lockfile schema 与 Ajv 校验入口，落实严格可重复与无隐式漂移
+- [ ] `01-03-PLAN.md` — 建立 scope / target resolution 基线，落实 `global -> project`、target filter、effective config 与降级判定
 
 ### Phase 2: 导入、规范化与冲突决策
 **Goal**: 用户可以把外部模块导入为统一内部表示，并在写入目标工具前完成校验、冲突检测和决策追踪。
@@ -84,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 统一模块契约与作用域基线 | 0/TBD | Not started | - |
+| 1. 统一模块契约与作用域基线 | 0/3 | Planned | - |
 | 2. 导入、规范化与冲突决策 | 0/TBD | Not started | - |
 | 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
