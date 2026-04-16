@@ -37,12 +37,12 @@ Plans:
 - [ ] `01-03-PLAN.md` — 建立 scope / target resolution 基线，落实 `global -> project`、target filter、effective config 与降级判定
 
 ### Phase 2: 导入、规范化与冲突决策
-**Goal**: 用户可以把外部模块导入为统一内部表示，并在写入目标工具前完成校验、冲突检测和决策追踪。
+**Goal**: 用户可以把外部模块导入为统一内部表示，并在写入目标工具前完成校验、冲突检测和决策追踪；首个重点验证对象为 `everything-claude-code`。
 **Depends on**: Phase 1
 **Requirements**: IMPT-01, IMPT-02, IMPT-03, IMPT-04, CNFL-01, CNFL-02, CNFL-04
 **Success Criteria** (what must be TRUE):
   1. 用户可以从本地目录导入模块并转换为系统内部统一表示。
-  2. 用户可以从 GitHub 仓库导入模块并转换为系统内部统一表示。
+  2. 用户可以从 GitHub 仓库导入模块并转换为系统内部统一表示，且首批实现以 `everything-claude-code` 为验证对象。
   3. 用户可以在导入后看到来源信息、可识别能力、未识别内容诊断，以及 manifest schema 校验结果。
   4. 用户可以在安装前检测命名、路径、版本和目标工具能力冲突。
   5. 用户可以在冲突出现时通过交互式流程选择 `skip`、`rename`、`override` 等策略，并查看最终生效配置的来源说明。

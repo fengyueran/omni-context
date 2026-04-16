@@ -35,6 +35,10 @@
 - **D-11:** 对会破坏配置一致性、安全边界或写入正确性的高风险映射失败，系统必须升级为 `hard fail`，拒绝继续。
 - **D-12:** Phase 1 的契约设计需要提前为 `native`、`translated`、`degraded`、`unsupported` 等支持级别保留表达能力。
 
+### 首个外部输入源
+- **D-13:** `Phase 2` 的首个外部生态输入源固定为 `everything-claude-code`，用它来优先验证 GitHub 导入、规范化、冲突解析和 provenance 模型。
+- **D-14:** 规划与实现时不应把 `everything-claude-code` 视为需要重写的竞品，而应把它视为首个 source provider 和首个集成对象。
+
 ### the agent's Discretion
 - 统一 manifest 的具体字段拆分、命名与 schema 层次结构
 - lockfile 的具体序列化格式与 checksum 组织方式
@@ -86,6 +90,7 @@
 - 产品要做成类似 `everything-claude-code` 这类统一管理层，而不是新的 AI 编辑器。
 - `v1` 明确先服务个人真实使用场景，优先支持 `Codex CLI` 和 `Cursor`。
 - 需要把 `everything-claude-code`、`gsd`、`oh-my-codex` 这类生态能力纳入统一管理视角，但不能直接粗暴拼接。
+- `everything-claude-code` 被明确指定为首个外部生态输入源，用于验证导入和规范化链路。
 - 模块的用户体验必须保持“安装一个能力”，而不是暴露大量碎片化工件给用户。
 
 </specifics>
