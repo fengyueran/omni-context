@@ -23,3 +23,14 @@ export type {
 } from "./scope-model.js";
 export { supportStatuses } from "./support-status.js";
 export type { SupportStatus } from "./support-status.js";
+export type {
+  EffectiveConfigEntry,
+  EffectiveConfigView,
+} from "./effective-config-view.js";
+export { resolveEffectiveEntries } from "./effective-config-view.js";
+export type {
+  ResolutionDecision,
+  ResolutionRisk,
+} from "./resolution-decision.js";
+export type { OwnershipClaim, ResolvedLockfile } from "./resolved-lockfile.js";
+export { serializeResolvedLockfile } from "./resolved-lockfile.js";
