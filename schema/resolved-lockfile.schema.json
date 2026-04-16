@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/resolved-lockfile.schema.json",
+  "title": "ResolvedLockfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "manifestDigest",
+    "resolverVersion",
+    "resolvedGraph",
+    "effectiveConfig",
+    "supportOutcomes",
+    "ownershipClaims"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifestDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolverVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolvedGraph": {
+      "type": "array",
+      "items": {
+        "$ref": "https://omni-context.dev/schema/artifact-node.schema.json"
+      }
+    },
+    "effectiveConfig": {
+      "type": "array",
+      "items": {
+        "$ref": "https://omni-context.dev/schema/effective-config-view.schema.json"
+      }
+    },
+    "supportOutcomes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://omni-context.dev/schema/resolution-decision.schema.json"
+      }
+    },
+    "ownershipClaims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "owner", "mode", "deleteOnUninstall"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "const": "omni-context"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "authoritative-state",
+              "generated-artifact",
+              "user-owned-overlay"
+            ]
+          },
+          "deleteOnUninstall": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
