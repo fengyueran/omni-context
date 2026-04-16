@@ -32,9 +32,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] `01-01-PLAN.md` — 建立 workspace 与 canonical model 合同，固定能力包、工件图、stable ID、ownership 与 support level 基线
-- [ ] `01-02-PLAN.md` — 定义统一 manifest / lockfile schema 与 Ajv 校验入口，落实严格可重复与无隐式漂移
-- [ ] `01-03-PLAN.md` — 建立 scope / target resolution 基线，落实 `global -> project`、target filter、effective config 与降级判定
+- [x] `01-01-PLAN.md` — 建立 workspace 与 canonical model 合同，固定能力包、工件图、stable ID、ownership 与 support level 基线
+- [x] `01-02-PLAN.md` — 定义统一 manifest / lockfile schema 与 Ajv 校验入口，落实严格可重复与无隐式漂移
+- [x] `01-03-PLAN.md` — 建立 scope / target resolution 基线，落实 `global -> project`、target filter、effective config 与降级判定
 
 ### Phase 2: 导入、规范化与冲突决策
 **Goal**: 用户可以把外部模块导入为统一内部表示，并在写入目标工具前完成校验、冲突检测和决策追踪；首个重点验证对象为 `everything-claude-code`。
