@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/artifact-node.schema.json",
+  "title": "ArtifactNode",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "targets", "payload", "provenance"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "skill",
+        "agent",
+        "rule",
+        "instruction",
+        "mcp-server",
+        "command",
+        "template",
+        "doc"
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "supportStatus"],
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/targetId"
+          },
+          "supportStatus": {
+            "$ref": "https://omni-context.dev/schema/support-status.schema.json"
+          },
+          "failurePolicy": {
+            "type": "string",
+            "enum": ["warn", "hard-fail"]
+          }
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "targetId": {
+      "type": "string",
+      "enum": ["codex-cli", "cursor", "claude-code"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceProvider", "sourceRef"],
+      "properties": {
+        "sourceProvider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importedFrom": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

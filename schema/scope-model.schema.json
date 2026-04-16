@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/scope-model.schema.json",
+  "title": "ScopeModel",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["targetFilter", "precedence", "layers"],
+  "properties": {
+    "targetFilter": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/targetId"
+      }
+    },
+    "precedence": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "global"
+        },
+        {
+          "const": "project"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scope", "enabled", "targets", "overrides", "provenance"],
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": ["global", "project"]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "targets": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/targetId"
+            },
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          },
+          "overrides": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "value", "provenance"],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": true,
+                "provenance": {
+                  "$ref": "#/$defs/provenance"
+                }
+              }
+            }
+          },
+          "provenance": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "targetId": {
+      "type": "string",
+      "enum": ["codex-cli", "cursor", "claude-code"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceProvider", "sourceRef"],
+      "properties": {
+        "sourceProvider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
