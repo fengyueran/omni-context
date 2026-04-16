@@ -12,7 +12,7 @@ Omni Context 的 `v1` 路线图围绕一条可验证主链展开：先建立统�
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: 统一模块契约与作用域基线** - 先建立统一 manifest、lockfile 与作用域模型，作为后续解析与安装的单一真相源。
+- [x] **Phase 1: 统一模块契约与作用域基线** - 先建立统一 manifest、lockfile 与作用域模型，作为后续解析与安装的单一真相源。 (completed 2026-04-16)
 - [ ] **Phase 2: 导入、规范化与冲突决策** - 把本地和 GitHub 模块归一为内部模型，并在安装前完成冲突检测与决策。
 - [ ] **Phase 3: Codex/Cursor 适配与工件规划** - 用同一套统一模型生成 `Codex CLI` 与 `Cursor` 所需工件和支持级别报告。
 - [ ] **Phase 4: 安装、同步与可恢复生命周期** - 让生成结果进入真实环境，并具备 dry-run、回滚、修复和诊断能力。
@@ -89,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 统一模块契约与作用域基线 | 0/3 | Planned | - |
+| 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
 | 2. 导入、规范化与冲突决策 | 0/TBD | Not started | - |
 | 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
