@@ -7,9 +7,9 @@
 
 ### 模块清单与状态
 
-- [ ] **MODL-01**：用户可以用统一 manifest 定义模块的类型、来源、版本、依赖、作用域和目标工具兼容范围
+- [x] **MODL-01**：用户可以用统一 manifest 定义模块的类型、来源、版本、依赖、作用域和目标工具兼容范围
 - [ ] **MODL-02**：用户可以查看当前已安装模块、其来源版本和安装状态
-- [ ] **MODL-03**：用户可以生成并持久化 lockfile，以固定一次安装或同步所使用的模块版本和解析结果
+- [x] **MODL-03**：用户可以生成并持久化 lockfile，以固定一次安装或同步所使用的模块版本和解析结果
 - [ ] **MODL-04**：用户可以查看某个模块实际拥有或声明管理的目标文件路径与工件类型
 
 ### 导入与规范化
@@ -48,8 +48,8 @@
 
 - [ ] **MCP-01**：用户可以管理由系统声明的 MCP 配置，而不把密钥等敏感值硬编码进共享配置
 - [ ] **MCP-02**：用户可以在不覆盖现有用户凭据的前提下合并系统托管的 MCP 配置
-- [ ] **SCOPE-01**：用户可以按 `global` 与 `project` 作用域安装或启用模块
-- [ ] **SCOPE-02**：用户可以针对特定目标工具启用或禁用某个模块
+- [x] **SCOPE-01**：用户可以按 `global` 与 `project` 作用域安装或启用模块
+- [x] **SCOPE-02**：用户可以针对特定目标工具启用或禁用某个模块
 
 ## v2 需求
 
@@ -86,9 +86,9 @@
 
 | 需求 | 阶段 | 状态 |
 |-------------|-------|--------|
-| MODL-01 | Phase 1 | Pending |
+| MODL-01 | Phase 1 | Complete |
 | MODL-02 | Phase 4 | Pending |
-| MODL-03 | Phase 1 | Pending |
+| MODL-03 | Phase 1 | Complete |
 | MODL-04 | Phase 3 | Pending |
 | IMPT-01 | Phase 2 | Pending |
 | IMPT-02 | Phase 2 | Pending |
@@ -112,8 +112,8 @@
 | SYNC-08 | Phase 4 | Pending |
 | MCP-01 | Phase 5 | Pending |
 | MCP-02 | Phase 5 | Pending |
-| SCOPE-01 | Phase 1 | Pending |
-| SCOPE-02 | Phase 1 | Pending |
+| SCOPE-01 | Phase 1 | Complete |
+| SCOPE-02 | Phase 1 | Complete |
 
 **覆盖情况：**
 - v1 需求总数：28
