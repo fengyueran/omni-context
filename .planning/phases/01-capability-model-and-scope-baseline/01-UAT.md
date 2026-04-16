@@ -1,18 +1,18 @@
 ---
-status: partial
+status: complete
 phase: 01-capability-model-and-scope-baseline
 source:
   - 01-01-SUMMARY.md
   - 01-02-SUMMARY.md
   - 01-03-SUMMARY.md
 started: 2026-04-16T02:14:18Z
-updated: 2026-04-16T02:34:03Z
+updated: 2026-04-16T02:42:12Z
 ---
 
 ## Current Test
 <!-- OVERWRITE each test - shows where we are -->
 
-[testing paused — 1 item outstanding]
+[testing complete]
 
 ## Tests
 
@@ -30,14 +30,14 @@ result: pass
 
 ### 4. Canonical Contracts Documentation
 expected: 打开 `docs/canonical-contracts.md`，应能看到 `global -> project`、`degraded with warning`、`hard fail` 三个明确表述。
-result: [pending]
+result: pass
 
 ## Summary
 
 total: 4
-passed: 3
+passed: 4
 issues: 0
-pending: 1
+pending: 0
 skipped: 0
 blocked: 0
 
