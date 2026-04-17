@@ -2,14 +2,14 @@
 phase: 02
 slug: import-normalization-and-conflict-resolution
 status: draft
-nyquist_compliant: false
-wave_0_complete: false
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-04-17
 ---
 
 # Phase 02 — Validation Strategy
 
-> Per-phase validation contract for feedback sampling during execution.
+> Per-phase validation contract aligned to the current 6-plan revision set.
 
 ---
 
@@ -34,33 +34,38 @@ created: 2026-04-17
 
 ---
 
-## Per-Task Verification Map
+## Plan And Task Verification Map
 
-| Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
-|---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 02-01-01 | 01 | 0 | IMPT-01 | integration | `pnpm vitest run tests/import-pipeline/local-source-provider.test.ts -t "imports local directory"` | ❌ W0 | ⬜ pending |
-| 02-01-02 | 01 | 0 | IMPT-02 | integration | `pnpm vitest run tests/import-pipeline/github-source-provider.test.ts -t "imports ecc github snapshot"` | ❌ W0 | ⬜ pending |
-| 02-02-01 | 02 | 1 | IMPT-03 | unit/integration | `pnpm vitest run tests/import-pipeline/diagnostics-report.test.ts -t "emits mapped partial unmapped summary"` | ❌ W0 | ⬜ pending |
-| 02-02-02 | 02 | 1 | IMPT-04 | unit | `pnpm vitest run tests/import-pipeline/schema-diagnostics.test.ts -t "reports instancePath"` | ❌ W0 | ⬜ pending |
-| 02-03-01 | 03 | 1 | CNFL-01 | unit | `pnpm vitest run tests/resolution-engine/conflict-detector.test.ts -t "detects all conflict classes"` | ❌ W0 | ⬜ pending |
-| 02-03-02 | 03 | 1 | CNFL-02 | unit | `pnpm vitest run tests/resolution-engine/interactive-resolution.test.ts -t "supports skip rename override"` | ❌ W0 | ⬜ pending |
-| 02-03-03 | 03 | 1 | CNFL-04 | unit/integration | `pnpm vitest run tests/resolution-engine/effective-config-provenance.test.ts -t "explains selected source"` | ❌ W0 | ⬜ pending |
+| Task ID | Plan | Wave | Requirements | Test Type | Automated Command | Status |
+|---------|------|------|--------------|-----------|-------------------|--------|
+| 02-01-01 | 01 | 1 | IMPT-03, IMPT-04 | type/schema | `pnpm typecheck` | ⬜ pending |
+| 02-01-02 | 01 | 1 | CNFL-01, CNFL-04 | type/schema | `pnpm typecheck` | ⬜ pending |
+| 02-06-01 | 06 | 2 | IMPT-03, IMPT-04 | type/contracts | `pnpm typecheck` | ⬜ pending |
+| 02-06-02 | 06 | 2 | IMPT-03, IMPT-04 | contract test | `pnpm test -- tests/contracts/import-report.test.ts && pnpm lint` | ⬜ pending |
+| 02-04-01 | 04 | 3 | CNFL-01, CNFL-02 | unit/integration | `pnpm test -- tests/resolution-engine/resolve-import-conflicts.test.ts` | ⬜ pending |
+| 02-04-02 | 04 | 3 | CNFL-02, CNFL-04 | unit/integration | `pnpm test -- tests/resolution-engine/resolve-import-conflicts.test.ts && pnpm typecheck` | ⬜ pending |
+| 02-02-01 | 02 | 3 | IMPT-01, IMPT-03 | integration | `pnpm test -- tests/import-pipeline/import-local-capability-package.test.ts` | ⬜ pending |
+| 02-02-02 | 02 | 3 | IMPT-01, IMPT-04 | integration/type | `pnpm test -- tests/import-pipeline/import-local-capability-package.test.ts && pnpm typecheck` | ⬜ pending |
+| 02-03-01 | 03 | 4 | IMPT-02, IMPT-03 | integration | `pnpm test -- tests/import-pipeline/import-github-capability-package.test.ts` | ⬜ pending |
+| 02-03-02 | 03 | 4 | IMPT-02, IMPT-03 | integration/type | `pnpm test -- tests/import-pipeline/import-github-capability-package.test.ts && pnpm typecheck` | ⬜ pending |
+| 02-05-01 | 05 | 5 | IMPT-01, IMPT-02, IMPT-03, IMPT-04 | command integration | `pnpm test -- tests/commands/import-and-resolve.test.ts` | ⬜ pending |
+| 02-05-02 | 05 | 5 | CNFL-02, CNFL-04 | command integration | `pnpm test -- tests/commands/import-and-resolve.test.ts && pnpm lint && pnpm typecheck` | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
 ---
 
-## Wave 0 Requirements
+## Wave Structure
 
-- [ ] `tests/import-pipeline/local-source-provider.test.ts` — stubs for IMPT-01
-- [ ] `tests/import-pipeline/github-source-provider.test.ts` — stubs for IMPT-02
-- [ ] `tests/import-pipeline/diagnostics-report.test.ts` — stubs for IMPT-03
-- [ ] `tests/import-pipeline/schema-diagnostics.test.ts` — stubs for IMPT-04
-- [ ] `tests/resolution-engine/conflict-detector.test.ts` — stubs for CNFL-01
-- [ ] `tests/resolution-engine/interactive-resolution.test.ts` — stubs for CNFL-02
-- [ ] `tests/resolution-engine/effective-config-provenance.test.ts` — stubs for CNFL-04
-- [ ] `tests/fixtures/external/ecc/` — shared ECC snapshot or fixture builder
-- [ ] `tests/fixtures/prompts/` — prompt abstraction fixtures for non-TTY resolution flow
+| Wave | Plans | Validation Focus |
+|------|-------|------------------|
+| 1 | `02-01` | contracts, schema, validator surface |
+| 2 | `02-06` | shared ports, dependency baseline, contract regression |
+| 3 | `02-02`, `02-04` | local import, central conflict engine |
+| 4 | `02-03` | GitHub import on top of shared local pipeline behavior |
+| 5 | `02-05` | CLI integration, report handoff, prompt flow |
+
+Wave 0 不再存在。本阶段所有任务都已经具备明确的 `<automated>` 校验命令，因此 `wave_0_complete: true`。
 
 ---
 
@@ -69,14 +74,16 @@ created: 2026-04-17
 | Behavior | Requirement | Why Manual | Test Instructions |
 |----------|-------------|------------|-------------------|
 | 冲突决策提示文案是否清楚展示推荐动作、来源模块和最终生效名称 | CNFL-02, CNFL-04 | 需要人工检查 CLI 可读性与解释质量，自动化测试只能验证结构和字符串存在 | 运行冲突决策命令的 dry-run 场景，确认输出同时包含 conflict type、recommended action、source ref、final artifact id |
+| `Recognition` 段是否同时展示 `mapped`、`partial`、`unmapped`、`skipped` 四类摘要 | IMPT-03 | 自动化测试可验证字段存在，但是否足够可读仍需人工确认 | 运行 `omni-context import local ...` 与 `omni-context import github ...`，确认四类计数都按固定名称展示，没有把 `skipped` 合并进其他桶 |
 
 ---
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
+- [ ] All tasks have explicit `<automated>` verify commands
+- [ ] All 12 tasks in plans `02-01` through `02-06` map to an explicit automated command
 - [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
+- [ ] No Wave 0 placeholders remain
 - [ ] No watch-mode flags
 - [ ] Feedback latency < 30s
 - [ ] `nyquist_compliant: true` set in frontmatter

@@ -46,14 +46,15 @@ Plans:
   3. 用户可以在导入后看到来源信息、可识别能力、未识别内容诊断，以及 manifest schema 校验结果。
   4. 用户可以在安装前检测命名、路径、版本和目标工具能力冲突。
   5. 用户可以在冲突出现时通过交互式流程选择 `skip`、`rename`、`override` 等策略，并查看最终生效配置的来源说明。
-**Plans**: 5 plans
+**Plans**: 6 plans
 
 Plans:
-- [ ] `02-01-PLAN.md` — 建立 Phase 2 共享依赖、导入/冲突 contracts、schema、validator 与 pipeline ports
+- [ ] `02-01-PLAN.md` — 固定导入报告、冲突事实与交互式决策 contracts、schema、validator
+- [ ] `02-06-PLAN.md` — 建立 shared import-pipeline ports、Phase 2 依赖基线与导入报告 contract regression tests
 - [ ] `02-02-PLAN.md` — 实现本地目录导入 vertical slice，输出 canonical package 与 segmented diagnostics
 - [ ] `02-03-PLAN.md` — 实现 GitHub archive-first 导入 vertical slice，并用 `everything-claude-code` 样本验证
 - [ ] `02-04-PLAN.md` — 实现中央 resolution-engine，覆盖四类冲突、推荐动作与 decision ledger
-- [ ] `02-05-PLAN.md` — 接入 CLI 命令、交互式 conflict prompt、四段式报告 formatter 与中文操作文档
+- [ ] `02-05-PLAN.md` — 接入 CLI 命令、结构化 report handoff、交互式 conflict prompt、四段式报告 formatter 与中文操作文档
 
 ### Phase 3: Codex/Cursor 适配与工件规划
 **Goal**: 用户可以从同一套统一模型为 `Codex CLI` 与 `Cursor` 生成目标工件，并明确知道每个模块在各宿主上的支持方式。
@@ -97,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
-| 2. 导入、规范化与冲突决策 | 0/5 | Not started | - |
+| 2. 导入、规范化与冲突决策 | 0/6 | Not started | - |
 | 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |
