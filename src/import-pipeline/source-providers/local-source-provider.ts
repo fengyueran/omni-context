@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { lstat, readdir, readFile, stat } from "node:fs/promises";
+import { lstat, readFile, readdir, stat } from "node:fs/promises";
 import { extname, join, relative, resolve, sep } from "node:path";
 
 import type {
@@ -160,7 +160,9 @@ export async function loadLocalSourceSnapshot(
     const rootStats = await lstat(snapshotRoot);
 
     if (!rootStats.isDirectory()) {
-      throw new OmniContextError(`Local source is not a directory: ${snapshotRoot}`);
+      throw new OmniContextError(
+        `Local source is not a directory: ${snapshotRoot}`,
+      );
     }
 
     const entries = await walkDirectory(snapshotRoot, snapshotRoot);

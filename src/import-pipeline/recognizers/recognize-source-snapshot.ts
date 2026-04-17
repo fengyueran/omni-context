@@ -55,7 +55,8 @@ const recognitionRules: RecognitionRule[] = [
     name: "agent-markdown",
     artifactKind: "agent",
     matches: (path) => /^agents\/[^/]+\.md$/.test(path),
-    artifactId: (path) => `agent/${removeExtension(path.split("/").at(-1) ?? path)}`,
+    artifactId: (path) =>
+      `agent/${removeExtension(path.split("/").at(-1) ?? path)}`,
   },
   {
     name: "skill-markdown",
@@ -82,13 +83,15 @@ const recognitionRules: RecognitionRule[] = [
     artifactKind: "template",
     target: "cursor",
     matches: (path) => /^\.cursor\/[^/]+$/.test(path),
-    artifactId: (path) => `config/cursor/${removeExtension(path.split("/").at(-1) ?? path)}`,
+    artifactId: (path) =>
+      `config/cursor/${removeExtension(path.split("/").at(-1) ?? path)}`,
   },
   {
     name: "mcp-config",
     artifactKind: "mcp-server",
     matches: (path) => /^mcp-configs\/[^/]+$/.test(path),
-    artifactId: (path) => `mcp-server/${removeExtension(path.split("/").at(-1) ?? path)}`,
+    artifactId: (path) =>
+      `mcp-server/${removeExtension(path.split("/").at(-1) ?? path)}`,
   },
 ];
 
@@ -117,8 +120,10 @@ function isContainerDirectory(entry: SourceSnapshotEntry): boolean {
     "manifests",
     "mcp-configs",
     "skills",
-  ].some((containerPath) =>
-    entry.path === containerPath || entry.path.startsWith(`${containerPath}/`),
+  ].some(
+    (containerPath) =>
+      entry.path === containerPath ||
+      entry.path.startsWith(`${containerPath}/`),
   );
 }
 
@@ -141,6 +146,7 @@ function shouldSkipEntry(entry: SourceSnapshotEntry): string | undefined {
 function toMappedItem(
   entry: SourceSnapshotEntry,
   rule: RecognitionRule,
+  snapshot: SourceSnapshot,
 ): RecognizedArtifactItem<"mapped"> {
   return {
     path: entry.path,
@@ -151,6 +157,8 @@ function toMappedItem(
     ...(rule.target ? { target: rule.target } : {}),
     details: {
       recognizer: rule.name,
+      sourceProvider: snapshot.provider,
+      sourceRef: snapshot.ref,
     },
   };
 }
@@ -211,7 +219,7 @@ export async function recognizeSourceSnapshot(
       }
 
       consumedPaths.add(entry.path);
-      mapped.push(toMappedItem(entry, rule));
+      mapped.push(toMappedItem(entry, rule, snapshot));
     }
   }
 

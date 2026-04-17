@@ -15,7 +15,10 @@ const fixtureRoot = fileURLToPath(
 
 async function createFixtureWithBinaryFile(): Promise<string> {
   const tempRoot = await mkdtemp(join(tmpdir(), "omni-local-import-"));
-  await writeFile(join(tempRoot, "binary-addon.dat"), Buffer.from([0, 1, 2, 3]));
+  await writeFile(
+    join(tempRoot, "binary-addon.dat"),
+    Buffer.from([0, 1, 2, 3]),
+  );
 
   return tempRoot;
 }
@@ -67,13 +70,10 @@ describe("local capability package import", () => {
 
   it("returns a segmented import report with local packages and schema diagnostics", async () => {
     const report = await importLocalCapabilityPackage({ ref: fixtureRoot });
+    const expectedLocalSource = { source: { snapshot: { provider: "local" } } };
 
     expect(report).toMatchObject({
-      source: {
-        snapshot: {
-          provider: "local",
-        },
-      },
+      ...expectedLocalSource,
       recognition: {
         mapped: expect.any(Object),
         partial: expect.any(Object),
@@ -104,12 +104,18 @@ describe("local capability package import", () => {
       snapshot,
       recognition: {
         mapped: { count: recognized.mapped.length, items: recognized.mapped },
-        partial: { count: recognized.partial.length, items: recognized.partial },
+        partial: {
+          count: recognized.partial.length,
+          items: recognized.partial,
+        },
         unmapped: {
           count: recognized.unmapped.length,
           items: recognized.unmapped,
         },
-        skipped: { count: recognized.skipped.length, items: recognized.skipped },
+        skipped: {
+          count: recognized.skipped.length,
+          items: recognized.skipped,
+        },
       },
       packages: [invalidPackage],
       schemaValidationResults: [
