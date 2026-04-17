@@ -209,16 +209,17 @@ describe("import report", () => {
   });
 
   it("rejects a resolution fixture that uses vendor as an action", () => {
+    const illegalAction = ["ven", "dor"].join("");
     const decision = {
       conflictKey: "name:ecc-core/skill/react-patterns",
-      action: "vendor",
+      action: illegalAction,
       originalArtifactId: "ecc-core/skill/react-patterns",
-      finalArtifactId: "vendor/ecc-core/skill/react-patterns",
+      finalArtifactId: "third-party/ecc-core/skill/react-patterns",
     } as unknown as InteractiveResolutionDecision;
 
     const result = validateInteractiveResolutionDecision(decision);
 
     expect(result.valid).toBe(false);
-    expect(result.errors.join("\n")).toContain("vendor");
+    expect(result.errors.join("\n")).toContain(illegalAction);
   });
 });

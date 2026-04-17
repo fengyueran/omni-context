@@ -40,3 +40,4 @@ export type {
 export type { OwnershipClaim, ResolvedLockfile } from "./resolved-lockfile.js";
 export { serializeResolvedLockfile } from "./resolved-lockfile.js";
 export { validateImportReport } from "./validators/validate-import-report.js";
+export { validateInteractiveResolutionDecision } from "./validators/validate-interactive-resolution-decision.js";
