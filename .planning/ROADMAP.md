@@ -49,7 +49,7 @@ Plans:
 **Plans**: 6 plans
 
 Plans:
-- [ ] `02-01-PLAN.md` — 固定导入报告、冲突事实与交互式决策 contracts、schema、validator
+- [x] `02-01-PLAN.md` — 固定导入报告、冲突事实与交互式决策 contracts、schema、validator
 - [ ] `02-06-PLAN.md` — 建立 shared import-pipeline ports、Phase 2 依赖基线与导入报告 contract regression tests
 - [ ] `02-02-PLAN.md` — 实现本地目录导入 vertical slice，输出 canonical package 与 segmented diagnostics
 - [ ] `02-03-PLAN.md` — 实现 GitHub archive-first 导入 vertical slice，并用 `everything-claude-code` 样本验证
@@ -98,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
-| 2. 导入、规范化与冲突决策 | 0/6 | Not started | - |
+| 2. 导入、规范化与冲突决策 | 1/6 | In Progress | - |
 | 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |

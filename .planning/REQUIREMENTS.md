@@ -16,15 +16,15 @@
 
 - [ ] **IMPT-01**：用户可以从本地目录导入模块并转换为系统内部统一表示
 - [ ] **IMPT-02**：用户可以从 GitHub 仓库导入模块并转换为系统内部统一表示
-- [ ] **IMPT-03**：用户可以在导入后看到模块的来源信息、可识别能力和未识别内容的诊断结果
-- [ ] **IMPT-04**：用户可以在导入阶段校验模块 manifest 是否满足系统 schema 要求
+- [x] **IMPT-03**：用户可以在导入后看到模块的来源信息、可识别能力和未识别内容的诊断结果
+- [x] **IMPT-04**：用户可以在导入阶段校验模块 manifest 是否满足系统 schema 要求
 
 ### 冲突解析与兼容性
 
-- [ ] **CNFL-01**：用户可以在安装前检测模块之间的命名冲突、路径冲突、版本冲突和目标工具能力冲突
+- [x] **CNFL-01**：用户可以在安装前检测模块之间的命名冲突、路径冲突、版本冲突和目标工具能力冲突
 - [ ] **CNFL-02**：用户可以在冲突出现时通过交互式流程选择 `skip`、`rename`、`override` 或等效解决策略
 - [ ] **CNFL-03**：用户可以查看某个模块在目标工具上的支持级别为 `native`、`translated`、`degraded` 或 `unsupported`
-- [ ] **CNFL-04**：用户可以查看最终生效配置的来源说明，知道某个结果来自哪个模块和哪条决策
+- [x] **CNFL-04**：用户可以查看最终生效配置的来源说明，知道某个结果来自哪个模块和哪条决策
 
 ### 目标工具适配
 
@@ -92,12 +92,12 @@
 | MODL-04 | Phase 3 | Pending |
 | IMPT-01 | Phase 2 | Pending |
 | IMPT-02 | Phase 2 | Pending |
-| IMPT-03 | Phase 2 | Pending |
-| IMPT-04 | Phase 2 | Pending |
-| CNFL-01 | Phase 2 | Pending |
+| IMPT-03 | Phase 2 | Complete |
+| IMPT-04 | Phase 2 | Complete |
+| CNFL-01 | Phase 2 | Complete |
 | CNFL-02 | Phase 2 | Pending |
 | CNFL-03 | Phase 3 | Pending |
-| CNFL-04 | Phase 2 | Pending |
+| CNFL-04 | Phase 2 | Complete |
 | ADPT-01 | Phase 3 | Pending |
 | ADPT-02 | Phase 3 | Pending |
 | ADPT-03 | Phase 3 | Pending |
