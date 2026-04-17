@@ -50,7 +50,7 @@ Plans:
 
 Plans:
 - [x] `02-01-PLAN.md` — 固定导入报告、冲突事实与交互式决策 contracts、schema、validator
-- [ ] `02-06-PLAN.md` — 建立 shared import-pipeline ports、Phase 2 依赖基线与导入报告 contract regression tests
+- [x] `02-06-PLAN.md` — 建立 shared import-pipeline ports、Phase 2 依赖基线与导入报告 contract regression tests
 - [ ] `02-02-PLAN.md` — 实现本地目录导入 vertical slice，输出 canonical package 与 segmented diagnostics
 - [ ] `02-03-PLAN.md` — 实现 GitHub archive-first 导入 vertical slice，并用 `everything-claude-code` 样本验证
 - [ ] `02-04-PLAN.md` — 实现中央 resolution-engine，覆盖四类冲突、推荐动作与 decision ledger
