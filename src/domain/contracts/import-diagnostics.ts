@@ -1,5 +1,5 @@
 import type { ArtifactKind, TargetId } from "./artifact-node.js";
-import type { ResolutionRisk } from "./resolution-decision.js";
+import type { ImportConflict } from "./import-conflict.js";
 import type {
   SourceSnapshot,
   SourceSnapshotEntryKind,
@@ -73,26 +73,11 @@ export interface ImportSchemaDiagnostics {
 }
 
 /**
- * Pre-resolution conflict fact collected before the resolution engine runs.
- */
-export interface ImportConflictSummary {
-  conflictKey: string;
-  type: string;
-  severity: ResolutionRisk;
-  message: string;
-  artifactIds: string[];
-  target?: TargetId;
-  path?: string;
-  recommendedAction?: "skip" | "rename" | "override";
-  metadata?: Record<string, unknown>;
-}
-
-/**
  * Conflict diagnostics collected during import without applying user decisions.
  */
 export interface ImportConflictDiagnostics {
   count: number;
-  items: ImportConflictSummary[];
+  items: ImportConflict[];
 }
 
 /**

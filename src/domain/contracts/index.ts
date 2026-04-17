@@ -1,4 +1,9 @@
 export { contractFamilyVersion } from "./contract-bootstrap.js";
+export * from "./source-snapshot.js";
+export * from "./import-diagnostics.js";
+export * from "./import-report.js";
+export * from "./import-conflict.js";
+export * from "./interactive-resolution.js";
 export type {
   ArtifactKind,
   ArtifactNode,
@@ -34,3 +39,4 @@ export type {
 } from "./resolution-decision.js";
 export type { OwnershipClaim, ResolvedLockfile } from "./resolved-lockfile.js";
 export { serializeResolvedLockfile } from "./resolved-lockfile.js";
+export { validateImportReport } from "./validators/validate-import-report.js";

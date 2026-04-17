@@ -185,50 +185,6 @@
         }
       }
     },
-    "conflictSummary": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["conflictKey", "type", "severity", "message", "artifactIds"],
-      "properties": {
-        "conflictKey": {
-          "type": "string",
-          "minLength": 1
-        },
-        "type": {
-          "type": "string",
-          "minLength": 1
-        },
-        "severity": {
-          "type": "string",
-          "enum": ["none", "warning", "hard-fail"]
-        },
-        "message": {
-          "type": "string",
-          "minLength": 1
-        },
-        "artifactIds": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "target": {
-          "$ref": "#/$defs/targetId"
-        },
-        "path": {
-          "type": "string",
-          "minLength": 1
-        },
-        "recommendedAction": {
-          "type": "string",
-          "enum": ["skip", "rename", "override"]
-        },
-        "metadata": {
-          "type": "object"
-        }
-      }
-    },
     "conflictDiagnostics": {
       "type": "object",
       "additionalProperties": false,
@@ -241,7 +197,7 @@
         "items": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/conflictSummary"
+            "$ref": "https://omni-context.dev/schema/import-conflict.schema.json"
           }
         }
       }
