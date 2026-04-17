@@ -3,6 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { importLocalCapabilityPackage } from "../../src/application/use-cases/import-local-capability-package.js";
+import type { CapabilityPackage } from "../../src/domain/contracts/capability-package.js";
+import { buildImportReport } from "../../src/import-pipeline/diagnostics/build-import-report.js";
 import { recognizeSourceSnapshot } from "../../src/import-pipeline/recognizers/recognize-source-snapshot.js";
 import { loadLocalSourceSnapshot } from "../../src/import-pipeline/source-providers/local-source-provider.js";
 
@@ -62,4 +65,76 @@ describe("local capability package import", () => {
     }
   });
 
+  it("returns a segmented import report with local packages and schema diagnostics", async () => {
+    const report = await importLocalCapabilityPackage({ ref: fixtureRoot });
+
+    expect(report).toMatchObject({
+      source: {
+        snapshot: {
+          provider: "local",
+        },
+      },
+      recognition: {
+        mapped: expect.any(Object),
+        partial: expect.any(Object),
+        unmapped: expect.any(Object),
+        skipped: expect.any(Object),
+      },
+      schema: {
+        valid: true,
+      },
+      conflicts: {
+        count: 0,
+      },
+    });
+    expect(report.packages.length).toBeGreaterThanOrEqual(1);
+    expect(report.packages[0]?.source.provider).toBe("local");
+  });
+
+  it("keeps invalid package schema errors in the report", async () => {
+    const snapshot = await loadLocalSourceSnapshot({ ref: fixtureRoot });
+    const recognized = await recognizeSourceSnapshot(snapshot);
+    const invalidPackage = {
+      manifestVersion: 1,
+      kind: "capability-package",
+      id: "invalid-local-package",
+    } as unknown as CapabilityPackage;
+
+    const report = buildImportReport({
+      snapshot,
+      recognition: {
+        mapped: { count: recognized.mapped.length, items: recognized.mapped },
+        partial: { count: recognized.partial.length, items: recognized.partial },
+        unmapped: {
+          count: recognized.unmapped.length,
+          items: recognized.unmapped,
+        },
+        skipped: { count: recognized.skipped.length, items: recognized.skipped },
+      },
+      packages: [invalidPackage],
+      schemaValidationResults: [
+        {
+          packageId: "invalid-local-package",
+          valid: false,
+          errors: [
+            {
+              instancePath: "/displayName",
+              schemaPath: "#/required",
+              message: "must have required property displayName",
+            },
+          ],
+        },
+      ],
+    });
+
+    expect(report.schema.valid).toBe(false);
+    expect(report.schema.errors).toEqual([
+      {
+        packageId: "invalid-local-package",
+        instancePath: "/displayName",
+        schemaPath: "#/required",
+        message: "must have required property displayName",
+      },
+    ]);
+  });
 });
