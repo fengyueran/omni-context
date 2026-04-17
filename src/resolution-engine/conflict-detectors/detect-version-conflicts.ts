@@ -1,10 +1,15 @@
-import semver from "semver";
+import { createRequire } from "node:module";
 
 import type {
   ImportConflict,
   ImportConflictCandidate,
 } from "../../domain/contracts/import-conflict.js";
 import type { ImportReport } from "../../domain/contracts/import-report.js";
+
+const require = createRequire(import.meta.url);
+const semver = require("semver") as {
+  intersects(leftRange: string, rightRange: string): boolean;
+};
 
 interface DependencyFact {
   dependencyId: string;

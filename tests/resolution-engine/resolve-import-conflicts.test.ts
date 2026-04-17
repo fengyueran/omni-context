@@ -91,6 +91,7 @@ function createReport(packages: CapabilityPackage[]): ImportReport {
         ref: "affaan-m/everything-claude-code#main",
         resolvedRef: "9b7f1d5",
         fetchedAt: "2026-04-17T09:55:53Z",
+        metadata: {},
         entries: [],
       },
       totalEntries: 0,
