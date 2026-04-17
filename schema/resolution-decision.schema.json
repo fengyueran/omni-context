@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/resolution-decision.schema.json",
+  "title": "ResolutionDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactId",
+    "target",
+    "scopeChain",
+    "selectedSource",
+    "overriddenBy",
+    "status",
+    "risk"
+  ],
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "$ref": "#/$defs/targetId"
+    },
+    "scopeChain": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["global", "project"]
+      }
+    },
+    "selectedSource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "overriddenBy": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status": {
+      "$ref": "https://omni-context.dev/schema/support-status.schema.json"
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["none", "warning", "hard-fail"]
+    }
+  },
+  "$defs": {
+    "targetId": {
+      "type": "string",
+      "enum": ["codex-cli", "cursor", "claude-code"]
+    }
+  }
+}

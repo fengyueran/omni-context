@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/support-status.schema.json",
+  "title": "SupportStatus",
+  "type": "string",
+  "enum": ["native", "translated", "degraded", "unsupported"]
+}

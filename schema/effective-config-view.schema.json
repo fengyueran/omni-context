@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/effective-config-view.schema.json",
+  "title": "EffectiveConfigView",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generatedAt", "target", "entries"],
+  "properties": {
+    "generatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "$ref": "#/$defs/targetId"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifactId",
+          "target",
+          "scope",
+          "key",
+          "value",
+          "selectedSource",
+          "overriddenBy",
+          "status",
+          "effective",
+          "origin"
+        ],
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "$ref": "#/$defs/targetId"
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["global", "project"]
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": true,
+          "selectedSource": {
+            "type": "string",
+            "minLength": 1
+          },
+          "overriddenBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "$ref": "https://omni-context.dev/schema/support-status.schema.json"
+          },
+          "effective": {
+            "type": "boolean"
+          },
+          "origin": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "targetId": {
+      "type": "string",
+      "enum": ["codex-cli", "cursor", "claude-code"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceProvider", "sourceRef"],
+      "properties": {
+        "sourceProvider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importedFrom": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

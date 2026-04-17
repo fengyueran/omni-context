@@ -12,7 +12,7 @@ Omni Context 的 `v1` 路线图围绕一条可验证主链展开：先建立统�
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: 统一模块契约与作用域基线** - 先建立统一 manifest、lockfile 与作用域模型，作为后续解析与安装的单一真相源。
+- [x] **Phase 1: 统一模块契约与作用域基线** - 先建立统一 manifest、lockfile 与作用域模型，作为后续解析与安装的单一真相源。 (completed 2026-04-16)
 - [ ] **Phase 2: 导入、规范化与冲突决策** - 把本地和 GitHub 模块归一为内部模型，并在安装前完成冲突检测与决策。
 - [ ] **Phase 3: Codex/Cursor 适配与工件规划** - 用同一套统一模型生成 `Codex CLI` 与 `Cursor` 所需工件和支持级别报告。
 - [ ] **Phase 4: 安装、同步与可恢复生命周期** - 让生成结果进入真实环境，并具备 dry-run、回滚、修复和诊断能力。
@@ -29,15 +29,20 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. 用户可以生成并持久化 lockfile，用于固定一次解析所采用的模块版本和结果。
   3. 用户可以按 `global` 与 `project` 作用域安装或启用模块，而不需要维护两套配置格式。
   4. 用户可以针对 `Codex CLI` 或 `Cursor` 单独启用或禁用某个模块。
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [x] `01-01-PLAN.md` — 建立 workspace 与 canonical model 合同，固定能力包、工件图、stable ID、ownership 与 support level 基线
+- [x] `01-02-PLAN.md` — 定义统一 manifest / lockfile schema 与 Ajv 校验入口，落实严格可重复与无隐式漂移
+- [x] `01-03-PLAN.md` — 建立 scope / target resolution 基线，落实 `global -> project`、target filter、effective config 与降级判定
 
 ### Phase 2: 导入、规范化与冲突决策
-**Goal**: 用户可以把外部模块导入为统一内部表示，并在写入目标工具前完成校验、冲突检测和决策追踪。
+**Goal**: 用户可以把外部模块导入为统一内部表示，并在写入目标工具前完成校验、冲突检测和决策追踪；首个重点验证对象为 `everything-claude-code`。
 **Depends on**: Phase 1
 **Requirements**: IMPT-01, IMPT-02, IMPT-03, IMPT-04, CNFL-01, CNFL-02, CNFL-04
 **Success Criteria** (what must be TRUE):
   1. 用户可以从本地目录导入模块并转换为系统内部统一表示。
-  2. 用户可以从 GitHub 仓库导入模块并转换为系统内部统一表示。
+  2. 用户可以从 GitHub 仓库导入模块并转换为系统内部统一表示，且首批实现以 `everything-claude-code` 为验证对象。
   3. 用户可以在导入后看到来源信息、可识别能力、未识别内容诊断，以及 manifest schema 校验结果。
   4. 用户可以在安装前检测命名、路径、版本和目标工具能力冲突。
   5. 用户可以在冲突出现时通过交互式流程选择 `skip`、`rename`、`override` 等策略，并查看最终生效配置的来源说明。
@@ -84,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 统一模块契约与作用域基线 | 0/TBD | Not started | - |
+| 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
 | 2. 导入、规范化与冲突决策 | 0/TBD | Not started | - |
 | 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
