@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/source-snapshot.schema.json",
+  "title": "SourceSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "ref",
+    "resolvedRef",
+    "fetchedAt",
+    "metadata",
+    "entries"
+  ],
+  "properties": {
+    "provider": {
+      "type": "string",
+      "enum": ["local", "github"]
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolvedRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subpath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fetchedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "size", "binary"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["file", "dir"]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "binary": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
