@@ -1,7 +1,10 @@
 import type { ArtifactNode } from "../../src/domain/contracts/artifact-node.js";
 import type { CapabilityPackage } from "../../src/domain/contracts/capability-package.js";
 import type { ImportReport } from "../../src/domain/contracts/import-report.js";
-import { detectAndRecommendImportConflicts } from "../../src/application/use-cases/resolve-import-conflicts.js";
+import {
+  detectAndRecommendImportConflicts,
+  resolveImportConflicts,
+} from "../../src/application/use-cases/resolve-import-conflicts.js";
 
 function createArtifact(input: {
   id: string;
@@ -283,5 +286,215 @@ describe("detectAndRecommendImportConflicts", () => {
       "unsupported",
       "native",
     ]);
+  });
+});
+
+describe("resolveImportConflicts", () => {
+  it("records rename decisions without rewriting the original artifact id", async () => {
+    const report = createReport([
+      createPackage({
+        id: "ecc-core",
+        sourceRef: "github:ecc-core",
+        artifacts: [
+          createArtifact({
+            id: "shared-rule",
+            sourceRef: "github:ecc-core",
+            target: {
+              target: "codex-cli",
+              supportStatus: "native",
+            },
+          }),
+        ],
+      }),
+      createPackage({
+        id: "local-core",
+        sourceRef: "local:core",
+        artifacts: [
+          createArtifact({
+            id: "shared-rule",
+            sourceRef: "local:core",
+            target: {
+              target: "codex-cli",
+              supportStatus: "translated",
+            },
+          }),
+        ],
+      }),
+    ]);
+
+    const result = await resolveImportConflicts({
+      report,
+      userDecisions: [
+        {
+          conflictKey: "name:codex-cli:shared-rule",
+          action: "rename",
+          originalArtifactId: "shared-rule",
+          finalArtifactId: "local-core/shared-rule",
+          reason: "Keep both imported rules.",
+        },
+      ],
+    });
+
+    expect(report.packages[1].artifacts[0].id).toBe("shared-rule");
+    expect(result.ledger).toContainEqual(
+      expect.objectContaining({
+        action: "rename",
+        originalArtifactId: "shared-rule",
+        finalArtifactId: "local-core/shared-rule",
+        reason: "Keep both imported rules.",
+      }),
+    );
+  });
+
+  it("records skipped candidates in provenance instead of dropping them silently", async () => {
+    const report = createReport([
+      createPackage({
+        id: "ecc-core",
+        sourceRef: "github:ecc-core",
+        artifacts: [
+          createArtifact({
+            id: "react-patterns",
+            sourceRef: "github:ecc-core",
+            payload: {
+              path: "skills/react-patterns/SKILL.md",
+            },
+          }),
+        ],
+      }),
+      createPackage({
+        id: "local-core",
+        sourceRef: "local:core",
+        artifacts: [
+          createArtifact({
+            id: "react-patterns-copy",
+            sourceRef: "local:core",
+            payload: {
+              path: "skills/react-patterns/SKILL.md",
+            },
+          }),
+        ],
+      }),
+    ]);
+
+    const result = await resolveImportConflicts({
+      report,
+      userDecisions: [
+        {
+          conflictKey: "path:skills/react-patterns/SKILL.md",
+          action: "skip",
+          artifactId: "react-patterns-copy",
+          source: "local:core",
+          reason: "Path is already owned by ECC.",
+        },
+      ],
+    });
+
+    expect(result.ledger).toContainEqual(
+      expect.objectContaining({
+        action: "skip",
+        artifactId: "react-patterns-copy",
+        source: "local:core",
+        reason: "Path is already owned by ECC.",
+      }),
+    );
+    expect(result.effectiveConfig.entries).toContainEqual(
+      expect.objectContaining({
+        selectedSource: "github:ecc-core",
+        overriddenBy: ["local:core"],
+      }),
+    );
+  });
+
+  it("returns conflicts, decisions, effectiveConfig, and ledger with selectedSource explanations", async () => {
+    const report = createReport([
+      createPackage({
+        id: "ecc-core",
+        sourceRef: "github:ecc-core",
+        artifacts: [
+          createArtifact({
+            id: "shared-agent",
+            sourceRef: "github:ecc-core",
+            target: {
+              target: "cursor",
+              supportStatus: "unsupported",
+            },
+          }),
+        ],
+      }),
+      createPackage({
+        id: "local-core",
+        sourceRef: "local:core",
+        artifacts: [
+          createArtifact({
+            id: "shared-agent",
+            sourceRef: "local:core",
+            target: {
+              target: "cursor",
+              supportStatus: "native",
+            },
+          }),
+        ],
+      }),
+    ]);
+
+    const result = await resolveImportConflicts({
+      report,
+      userDecisions: [
+        {
+          conflictKey: "target-support:cursor:shared-agent",
+          action: "override",
+          selectedSource: "local:core",
+          overriddenSources: ["github:ecc-core"],
+          reason: "Prefer the native Cursor implementation.",
+        },
+      ],
+    });
+
+    expect(result.conflicts).toContainEqual(
+      expect.objectContaining({
+        type: "target-support",
+        recommendedAction: "override",
+      }),
+    );
+    expect(result.decisions).toContainEqual(
+      expect.objectContaining({
+        artifactId: "shared-agent",
+        selectedSource: "local:core",
+        overriddenBy: ["github:ecc-core"],
+      }),
+    );
+    expect(result.effectiveConfig.entries).toContainEqual(
+      expect.objectContaining({
+        selectedSource: "local:core",
+        overriddenBy: ["github:ecc-core"],
+        conflictType: "target-support",
+        chosenAction: "override",
+        reason: "Prefer the native Cursor implementation.",
+      }),
+    );
+    expect(result.ledger).toContainEqual(
+      expect.objectContaining({
+        action: "override",
+        selectedSource: "local:core",
+        overriddenSources: ["github:ecc-core"],
+      }),
+    );
+  });
+
+  it("rejects userDecisions with actions outside skip rename override before applying the ledger", async () => {
+    const report = createReport([]);
+    const illegalDecision = {
+      conflictKey: "name:codex-cli:shared-rule",
+      action: "vendor",
+      originalArtifactId: "shared-rule",
+      finalArtifactId: "third-party/shared-rule",
+    };
+
+    await expect(
+      resolveImportConflicts({
+        report,
+        userDecisions: [illegalDecision as never],
+      }),
+    ).rejects.toThrow("vendor");
   });
 });
