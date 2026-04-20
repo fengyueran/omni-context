@@ -1,0 +1,30 @@
+{
+  "rootDirectory": "everything-claude-code-1234567",
+  "entries": [
+    {
+      "path": "AGENTS.md",
+      "kind": "file",
+      "text": "# Everything Claude Code\n"
+    },
+    {
+      "path": "manifests/install-modules.json",
+      "kind": "file",
+      "text": "{\n  \"modules\": [\"react-patterns\"]\n}\n"
+    },
+    {
+      "path": "skills/react-patterns/SKILL.md",
+      "kind": "file",
+      "text": "# React Patterns\n"
+    },
+    {
+      "path": "unknown-notes.txt",
+      "kind": "file",
+      "text": "unmapped fixture file\n"
+    },
+    {
+      "path": "dist/generated.js",
+      "kind": "file",
+      "text": "console.log('generated');\n"
+    }
+  ]
+}
