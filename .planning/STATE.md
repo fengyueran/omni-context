@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-import-normalization-and-conflict-resolution-03-PLAN.md
-last_updated: "2026-04-20T01:33:45.995Z"
+stopped_at: Completed 02-import-normalization-and-conflict-resolution-05-PLAN.md
+last_updated: "2026-04-20T01:48:07.411Z"
 last_activity: 2026-04-20
 progress:
   total_phases: 5
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 9
-  completed_plans: 8
-  percent: 89
+  completed_plans: 9
+  percent: 100
 ---
 
 # Project State
@@ -21,35 +21,35 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** 让一套可复用的 AI 工程能力能够在多个 AI 编码工具之间被统一安装、统一管理、统一更新，并在冲突出现时可控地解决。
-**Current focus:** Phase 02 — import-normalization-and-conflict-resolution
+**Current focus:** Phase 03 — codex-cursor-adaptation-and-artifact-planning
 
 ## Current Position
 
-Phase: 02 (import-normalization-and-conflict-resolution) — EXECUTING
-Plan: 5 of 6
-Status: Ready to execute
+Phase: 02 (import-normalization-and-conflict-resolution) — COMPLETE
+Plan: 6 of 6
+Status: Phase complete
 Last activity: 2026-04-20
 
-Progress: [█████████░] 89%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 8
-- Average duration: 5.4 min
-- Total execution time: 0.7 hours
+- Total plans completed: 9
+- Average duration: 5.8 min
+- Total execution time: 0.9 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
-| 02. 导入、规范化与冲突决策 | 5 | 33 min | 6.6 min |
+| 02. 导入、规范化与冲突决策 | 6 | 42 min | 7.0 min |
 
 **Recent Trend:**
 
-- Last 5 plans: 02-01, 02-06, 02-04, 02-02, 02-03
+- Last 5 plans: 02-06, 02-04, 02-02, 02-03, 02-05
 - Trend: Up
 
 | Phase 01 P01 | 3min | 3 tasks | 11 files |
@@ -60,6 +60,7 @@ Progress: [█████████░] 89%
 | Phase 02-import-normalization-and-conflict-resolution P04 | 8 | 2 tasks | 10 files |
 | Phase 02-import-normalization-and-conflict-resolution P02 | 7min | 2 tasks | 9 files |
 | Phase 02-import-normalization-and-conflict-resolution P03 | 8min | 2 tasks | 8 files |
+| Phase 02-import-normalization-and-conflict-resolution P05 | 9min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -87,6 +88,9 @@ Recent decisions affecting current work:
 - [Phase 02-import-normalization-and-conflict-resolution]: GitHub 导入先解析 ref 到 commit SHA，再下载 tarball 并复用本地快照 walker，避免走递归 Contents API。
 - [Phase 02-import-normalization-and-conflict-resolution]: report.source.snapshot.ref 保留用户输入，report.source.snapshot.resolvedRef 固定为可复现的 commit 锚点。
 - [Phase 02-import-normalization-and-conflict-resolution]: everything-claude-code 只作为录制 fixture 样本验证，不在 provider 或 use case 内写 repo 名特判。
+- [Phase 02]: CLI 的 --output / --input handoff 直接复用原始 ImportReport JSON，不引入额外包裹层。
+- [Phase 02]: 交互式冲突 prompt 固定为 skip、rename、override 三种动作，并把推荐动作放在首位。
+- [Phase 02]: resolve conflicts 必须先 detectAndRecommendImportConflicts(report)，再通过 resolveImportConflicts({ report, userDecisions }) 应用用户决策。
 
 ### Pending Todos
 
@@ -99,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-20T01:33:45.993Z
-Stopped at: Completed 02-import-normalization-and-conflict-resolution-03-PLAN.md
+Last session: 2026-04-20T01:48:07.410Z
+Stopped at: Completed 02-import-normalization-and-conflict-resolution-05-PLAN.md
 Resume file: None
