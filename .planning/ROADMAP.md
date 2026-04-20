@@ -99,7 +99,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
-| 2. 导入、规范化与冲突决策 | 7/7 | Complete | 2026-04-20 |
+| 2. 导入、规范化与冲突决策 | 7/7 | Awaiting human verification | - |
 | 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |
