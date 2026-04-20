@@ -1,7 +1,45 @@
+import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { runOmniContextCli } from "../../src/cli/run-omni-context.js";
+
+const localImportFixtureRoot = fileURLToPath(
+  new URL("../fixtures/local-import/ecc-sample", import.meta.url),
+);
+
+interface CompletedProcess {
+  exitCode: number | null;
+  stdout: string;
+  stderr: string;
+}
+
+async function runCliProcess(argv: string[]): Promise<CompletedProcess> {
+  return await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [join(process.cwd(), "bin/omni-context.js"), ...argv], {
+      cwd: process.cwd(),
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let stdout = "";
+    let stderr = "";
+
+    child.stdout.on("data", (chunk: Buffer | string) => {
+      stdout += chunk.toString();
+    });
+    child.stderr.on("data", (chunk: Buffer | string) => {
+      stderr += chunk.toString();
+    });
+    child.on("error", reject);
+    child.on("close", (exitCode) => {
+      resolve({
+        exitCode,
+        stdout,
+        stderr,
+      });
+    });
+  });
+}
 
 describe("omni-context CLI router", () => {
   it("declares the omni-context bin metadata and launcher wiring", async () => {
@@ -111,5 +149,31 @@ describe("omni-context CLI router", () => {
     expect(writes[1]).toContain("import local");
     expect(writes[1]).toContain("import github");
     expect(writes[1]).toContain("resolve conflicts");
+  });
+
+  it("runs node ./bin/omni-context.js import local against the real fixture", async () => {
+    const result = await runCliProcess([
+      "import",
+      "local",
+      "--path",
+      localImportFixtureRoot,
+    ]);
+
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain("Source");
+    expect(result.stdout).toContain("Recognition");
+    expect(result.stdout).toContain("Schema");
+    expect(result.stdout).toContain("Conflicts");
+    expect(result.stderr).toBe("");
+  });
+
+  it("returns a nonzero exit code and usage text for an incomplete subprocess command", async () => {
+    const result = await runCliProcess(["import"]);
+
+    expect(result.exitCode).toBe(1);
+    expect(result.stdout).toContain("Usage:");
+    expect(result.stdout).toContain("import local");
+    expect(result.stdout).toContain("import github");
+    expect(result.stdout).toContain("resolve conflicts");
   });
 });
