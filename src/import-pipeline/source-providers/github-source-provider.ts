@@ -3,11 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { SourceSnapshot } from "../../domain/contracts/source-snapshot.js";
-import { OmniContextError } from "../../shared/errors/omni-context-error.js";
 import {
-  extractTarball,
   type ExtractTarballInput,
+  extractTarball,
 } from "../../shared/archive/extract-tarball.js";
+import { OmniContextError } from "../../shared/errors/omni-context-error.js";
 import { parseGithubSourceRef } from "../../shared/github/parse-github-source-ref.js";
 import { loadLocalSourceSnapshot } from "./local-source-provider.js";
 

@@ -47,13 +47,14 @@ export function parseGithubSourceRef(sourceRef: string): ParsedGithubSourceRef {
   }
 
   const separatorIndex = refPart.indexOf(":");
-  const ref =
-    separatorIndex >= 0 ? refPart.slice(0, separatorIndex) : refPart;
+  const ref = separatorIndex >= 0 ? refPart.slice(0, separatorIndex) : refPart;
   const subpath =
     separatorIndex >= 0 ? refPart.slice(separatorIndex + 1) : undefined;
 
   if (!ref) {
-    throw new OmniContextError(`GitHub source ref is missing ref: ${sourceRef}`);
+    throw new OmniContextError(
+      `GitHub source ref is missing ref: ${sourceRef}`,
+    );
   }
 
   return {

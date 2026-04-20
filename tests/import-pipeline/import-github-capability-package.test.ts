@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { importGithubCapabilityPackage } from "../../src/application/use-cases/import-github-capability-package.js";
 import {
-  loadGithubSourceSnapshot,
   type GithubSourceProviderDependencies,
+  loadGithubSourceSnapshot,
 } from "../../src/import-pipeline/source-providers/github-source-provider.js";
 import { parseGithubSourceRef } from "../../src/shared/github/parse-github-source-ref.js";
 
@@ -35,10 +35,7 @@ function createFetchResponse(
   body: string | Uint8Array,
   init: { status?: number; headers?: HeadersInit } = {},
 ): Response {
-  const responseBody =
-    typeof body === "string"
-      ? body
-      : Buffer.from(body);
+  const responseBody = typeof body === "string" ? body : Buffer.from(body);
 
   return new Response(responseBody, {
     status: init.status ?? 200,
@@ -51,7 +48,8 @@ async function createGithubProviderDependencies(): Promise<{
   requestedUrls: string[];
   extractedTarballs: string[];
 }> {
-  const repoFixture = await readJsonFixture<Record<string, unknown>>("repo.json");
+  const repoFixture =
+    await readJsonFixture<Record<string, unknown>>("repo.json");
   const commitFixture =
     await readJsonFixture<Record<string, unknown>>("commit.json");
   const archiveTreeFixture =
@@ -200,7 +198,8 @@ describe("github capability package import", () => {
     expect(report.packages[0]?.source.provider).toBe("github");
     expect(
       report.packages[0]?.artifacts.some(
-        (artifact) => artifact.payload.path === "skills/react-patterns/SKILL.md",
+        (artifact) =>
+          artifact.payload.path === "skills/react-patterns/SKILL.md",
       ),
     ).toBe(true);
   });

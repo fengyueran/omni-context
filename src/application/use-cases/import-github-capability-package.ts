@@ -5,9 +5,9 @@ import { buildImportReport } from "../../import-pipeline/diagnostics/build-impor
 import { normalizeRecognizedArtifacts } from "../../import-pipeline/normalizers/normalize-recognized-artifacts.js";
 import { recognizeSourceSnapshot } from "../../import-pipeline/recognizers/recognize-source-snapshot.js";
 import {
-  loadGithubSourceSnapshot,
   type GithubSourceInput,
   type GithubSourceProviderDependencies,
+  loadGithubSourceSnapshot,
 } from "../../import-pipeline/source-providers/github-source-provider.js";
 
 function toSchemaError(
