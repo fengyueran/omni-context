@@ -1,15 +1,15 @@
 ---
 phase: 02-import-normalization-and-conflict-resolution
-verified: 2026-04-20T02:55:00Z
-status: human_needed
+verified: 2026-04-20T03:05:00Z
+status: passed
 score: 19/19 must-haves verified
 ---
 
 # Phase 2: 导入、规范化与冲突决策 Verification Report
 
 **Phase Goal:** 用户可以把外部模块导入为统一内部表示，并在写入目标工具前完成校验、冲突检测和决策追踪；首个重点验证对象为 `everything-claude-code`。  
-**Verified:** 2026-04-20T02:55:00Z  
-**Status:** human_needed  
+**Verified:** 2026-04-20T03:05:00Z  
+**Status:** passed  
 **Re-verification:** 是，基于 `02-07` CLI gap closure 重跑
 
 ## Goal Achievement
@@ -49,21 +49,13 @@ score: 19/19 must-haves verified
 | 真实 bin 暴露 local import | `node ./bin/omni-context.js import local --path tests/fixtures/local-import/ecc-sample` | 由 `tests/commands/omni-context-cli.test.ts` 子进程 smoke 覆盖，stdout 包含 `Source`、`Recognition`、`Schema`、`Conflicts` | ✓ PASS |
 | 真实交互 prompt rename 路径 | `node ./bin/omni-context.js resolve conflicts --input /tmp/omni-manual-conflicts.json` | PTY 交互成功，输出 `artifactId=custom-shared-rule ... chosenAction=rename` | ✓ PASS |
 | 真实 GitHub tarball 网络可达 | `curl -L -o /dev/null -w '%{size_download} %{time_total}' https://api.github.com/repos/affaan-m/everything-claude-code/tarball/<sha>` | 下载 `25820479` bytes，耗时 `3.711422s` | ✓ PASS |
-| 真实 GitHub CLI 全仓冒烟 | `node ./bin/omni-context.js import github --repo affaan-m/everything-claude-code --ref main` | 本次会话内未在有界等待窗口中拿到最终 stdout，需要人工继续观察是否完成或卡住 | ⚠ HUMAN NEEDED |
-
-## Human Verification Required
-
-### 1. 真实 GitHub CLI 全仓运行
-
-**Test:** 运行 `node ./bin/omni-context.js import github --repo affaan-m/everything-claude-code --ref main`。  
-**Expected:** 进程完成并输出四段报告；`resolvedRef` 为 40 位 commit SHA；不写入任何目标工具文件。  
-**Why human:** 网络 tarball 可达，但本次 session 的真实 CLI 全仓导入没有在有界观察窗口内完成，仍需人工确认是“长时间处理”还是“真实卡住”。
+| 真实 GitHub CLI 全仓冒烟 | `node ./bin/omni-context.js import github --repo affaan-m/everything-claude-code --ref main` | 用户提供真实输出：`provider=github`、`ref=main`、`resolvedRef=8bdf88e5ad8877bcd00a4aba7ccbfb50f235f10f`、四段报告完整、`Schema valid=true`、`Conflicts count=0`，且 `mapped + partial + unmapped + skipped = totalEntries` | ✓ PASS |
 
 ## Conclusion
 
-`02-07` 已经关闭了 Phase 2 的唯一 blocker gap：现在仓库确实暴露了真实 `omni-context` 命令入口，local import 与 resolve conflicts 的真实 CLI surface 都有直接证据，GitHub import 的路由和 domain 行为也有自动化覆盖。Phase 2 当前不再是 `gaps_found`，而是 `human_needed`：只剩一个真实 GitHub 全仓 CLI 冒烟需要人工完成。
+`02-07` 已经关闭了 Phase 2 的唯一 blocker gap，而你补充的真实 GitHub CLI 全仓输出也完成了最后的人工验证。现在 Phase 2 的 domain、CLI surface、真实交互路径和 GitHub 样本验证都已经闭环，本阶段可以判定为 `passed` 并正式完成。
 
 ---
 
-_Verified: 2026-04-20T02:55:00Z_  
+_Verified: 2026-04-20T03:05:00Z_  
 _Verifier: Codex manual fallback after stalled gsd-verifier session_

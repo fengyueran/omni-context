@@ -1,9 +1,9 @@
 ---
-status: partial
+status: resolved
 phase: 02-import-normalization-and-conflict-resolution
 source: [02-VERIFICATION.md]
 started: 2026-04-20T02:55:00Z
-updated: 2026-04-20T02:55:00Z
+updated: 2026-04-20T03:05:00Z
 ---
 
 ## Current Test
@@ -14,17 +14,17 @@ updated: 2026-04-20T02:55:00Z
 
 ### 1. `omni-context import github` 全仓冒烟
 expected: 命令完成并输出 `Source`、`Recognition`、`Schema`、`Conflicts` 四段，且 `resolvedRef` 为 40 位 commit SHA；不写入任何目标工具文件。
-result: pending
+result: passed
 
 ## Summary
 
 total: 1
-passed: 0
+passed: 1
 issues: 0
-pending: 1
+pending: 0
 skipped: 0
 blocked: 0
 
 ## Gaps
 
-- `node ./bin/omni-context.js import github --repo affaan-m/everything-claude-code --ref main` 在本次 session 的有界观察窗口内未完成，仍需人工确认最终行为。
+无。用户已提供真实命令输出，确认四段报告、40 位 `resolvedRef`、`Schema valid=true` 与 `Conflicts count=0`。
