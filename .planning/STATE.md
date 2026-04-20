@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 02-import-normalization-and-conflict-resolution-05-PLAN.md
-last_updated: "2026-04-20T01:48:07.411Z"
+status: planning
+stopped_at: Planned 02-import-normalization-and-conflict-resolution-07-PLAN.md
+last_updated: "2026-04-20T02:22:15Z"
 last_activity: 2026-04-20
 progress:
   total_phases: 5
-  completed_phases: 2
-  total_plans: 9
+  completed_phases: 1
+  total_plans: 10
   completed_plans: 9
-  percent: 100
+  percent: 90
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** 让一套可复用的 AI 工程能力能够在多个 AI 编码工具之间被统一安装、统一管理、统一更新，并在冲突出现时可控地解决。
-**Current focus:** Phase 03 — codex-cursor-adaptation-and-artifact-planning
+**Current focus:** Phase 02 gap closure — import-normalization-and-conflict-resolution
 
 ## Current Position
 
-Phase: 02 (import-normalization-and-conflict-resolution) — COMPLETE
-Plan: 6 of 6
-Status: Phase complete
+Phase: 02 (import-normalization-and-conflict-resolution) — GAP CLOSURE PLANNED
+Plan: 6 of 7
+Status: Waiting for 02-07 execution
 Last activity: 2026-04-20
 
-Progress: [██████████] 100%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
@@ -45,7 +45,7 @@ Progress: [██████████] 100%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
-| 02. 导入、规范化与冲突决策 | 6 | 42 min | 7.0 min |
+| 02. 导入、规范化与冲突决策 | 6/7 | 42 min | 7.0 min |
 
 **Recent Trend:**
 
@@ -91,6 +91,7 @@ Recent decisions affecting current work:
 - [Phase 02]: CLI 的 --output / --input handoff 直接复用原始 ImportReport JSON，不引入额外包裹层。
 - [Phase 02]: 交互式冲突 prompt 固定为 skip、rename、override 三种动作，并把推荐动作放在首位。
 - [Phase 02]: resolve conflicts 必须先 detectAndRecommendImportConflicts(report)，再通过 resolveImportConflicts({ report, userDecisions }) 应用用户决策。
+- [Phase 02 gap closure]: 02-07 将用薄顶层 router + npm bin 暴露现有 handlers，不在本阶段把 command files 重写为 oclif class tree。
 
 ### Pending Todos
 
@@ -98,11 +99,12 @@ None yet.
 
 ### Blockers/Concerns
 
+- [Phase 02]: verifier 仍有 1 个 blocker gap，原因是缺少 package bin / runner 接线；`02-07` 已规划为唯一收口计划。
 - [Phase 3]: `Codex CLI` 与 `Cursor` 的适配细节在实现前仍需按最新官方行为复核。
 - [Phase 5]: `Claude Code` 扩展缝与 MCP 合并边界需要在进入该阶段前再做一次专项确认。
 
 ## Session Continuity
 
-Last session: 2026-04-20T01:48:07.410Z
-Stopped at: Completed 02-import-normalization-and-conflict-resolution-05-PLAN.md
+Last session: 2026-04-20T02:22:15Z
+Stopped at: Planned 02-import-normalization-and-conflict-resolution-07-PLAN.md
 Resume file: None
