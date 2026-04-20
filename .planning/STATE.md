@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-import-normalization-and-conflict-resolution-06-PLAN.md
-last_updated: "2026-04-17T09:52:38.964Z"
+stopped_at: Completed 02-import-normalization-and-conflict-resolution-04-PLAN.md
+last_updated: "2026-04-17T10:05:08.710Z"
 last_activity: 2026-04-17
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 9
-  completed_plans: 5
+  completed_plans: 6
   percent: 56
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 ## Current Position
 
 Phase: 02 (import-normalization-and-conflict-resolution) — EXECUTING
-Plan: 3 of 6
+Plan: 4 of 6
 Status: Ready to execute
 Last activity: 2026-04-17
 
@@ -57,6 +57,7 @@ Progress: [██████░░░░] 56%
 | Phase 01 P03 | 4min | 3 tasks | 11 files |
 | Phase 02-import-normalization-and-conflict-resolution P01 | 3min | 2 tasks | 12 files |
 | Phase 02-import-normalization-and-conflict-resolution P06 | 7min | 2 tasks | 10 files |
+| Phase 02-import-normalization-and-conflict-resolution P04 | 8 | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,9 @@ Recent decisions affecting current work:
 - [Phase 02]: validateImportReport 直接装载 Phase 1 + Phase 2 schema family，并在错误消息中同时输出 instancePath 与 schemaPath。
 - [Phase 02-import-normalization-and-conflict-resolution]: Phase 2 import-pipeline 端口保持 ingest、recognition 与 normalization 分离，导入源特定逻辑不进入共享 contract。
 - [Phase 02-import-normalization-and-conflict-resolution]: InteractiveResolutionDecision 现在具备独立 schema validator，非法动作会在 contract 边界被拒绝。
+- [Phase 02-import-normalization-and-conflict-resolution]: 冲突检测集中在 resolution-engine，importer 和 adapter 不承载冲突决策逻辑。
+- [Phase 02-import-normalization-and-conflict-resolution]: rename 使用 ledger 记录 originalArtifactId 与 finalArtifactId，不直接改写原始 artifact id。
+- [Phase 02-import-normalization-and-conflict-resolution]: detectAndRecommendImportConflicts 只基于 ImportReport 事实给出推荐，显式 override 由 resolveImportConflicts 的 userDecisions 应用。
 
 ### Pending Todos
 
@@ -87,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T09:52:38.962Z
-Stopped at: Completed 02-import-normalization-and-conflict-resolution-06-PLAN.md
+Last session: 2026-04-17T10:04:52.404Z
+Stopped at: Completed 02-import-normalization-and-conflict-resolution-04-PLAN.md
 Resume file: None

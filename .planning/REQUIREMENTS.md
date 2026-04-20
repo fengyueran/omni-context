@@ -22,7 +22,7 @@
 ### 冲突解析与兼容性
 
 - [x] **CNFL-01**：用户可以在安装前检测模块之间的命名冲突、路径冲突、版本冲突和目标工具能力冲突
-- [ ] **CNFL-02**：用户可以在冲突出现时通过交互式流程选择 `skip`、`rename`、`override` 或等效解决策略
+- [x] **CNFL-02**：用户可以在冲突出现时通过交互式流程选择 `skip`、`rename`、`override` 或等效解决策略
 - [ ] **CNFL-03**：用户可以查看某个模块在目标工具上的支持级别为 `native`、`translated`、`degraded` 或 `unsupported`
 - [x] **CNFL-04**：用户可以查看最终生效配置的来源说明，知道某个结果来自哪个模块和哪条决策
 
@@ -95,7 +95,7 @@
 | IMPT-03 | Phase 2 | Complete |
 | IMPT-04 | Phase 2 | Complete |
 | CNFL-01 | Phase 2 | Complete |
-| CNFL-02 | Phase 2 | Pending |
+| CNFL-02 | Phase 2 | Complete |
 | CNFL-03 | Phase 3 | Pending |
 | CNFL-04 | Phase 2 | Complete |
 | ADPT-01 | Phase 3 | Pending |
