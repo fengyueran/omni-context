@@ -1,6 +1,6 @@
 import { mkdir } from "node:fs/promises";
 
-import tar from "tar";
+import * as tar from "tar";
 
 import { OmniContextError } from "../errors/omni-context-error.js";
 

@@ -35,7 +35,12 @@ function createFetchResponse(
   body: string | Uint8Array,
   init: { status?: number; headers?: HeadersInit } = {},
 ): Response {
-  return new Response(body, {
+  const responseBody =
+    typeof body === "string"
+      ? body
+      : Buffer.from(body);
+
+  return new Response(responseBody, {
     status: init.status ?? 200,
     headers: init.headers,
   });
