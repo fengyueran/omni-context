@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-import-normalization-and-conflict-resolution-04-PLAN.md
-last_updated: "2026-04-17T10:05:08.710Z"
-last_activity: 2026-04-17
+stopped_at: Completed 02-import-normalization-and-conflict-resolution-02-PLAN.md
+last_updated: "2026-04-20T01:19:00.191Z"
+last_activity: 2026-04-20
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 9
-  completed_plans: 6
-  percent: 56
+  completed_plans: 7
+  percent: 78
 ---
 
 # Project State
@@ -26,30 +26,30 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 ## Current Position
 
 Phase: 02 (import-normalization-and-conflict-resolution) — EXECUTING
-Plan: 4 of 6
+Plan: 5 of 6
 Status: Ready to execute
-Last activity: 2026-04-17
+Last activity: 2026-04-20
 
-Progress: [██████░░░░] 56%
+Progress: [████████░░] 78%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 5
-- Average duration: 4.0 min
-- Total execution time: 0.3 hours
+- Total plans completed: 7
+- Average duration: 5.0 min
+- Total execution time: 0.6 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
-| 02. 导入、规范化与冲突决策 | 2 | 10 min | 5.0 min |
+| 02. 导入、规范化与冲突决策 | 4 | 25 min | 6.3 min |
 
 **Recent Trend:**
 
-- Last 5 plans: 01-01, 01-02, 01-03, 02-01, 02-06
+- Last 5 plans: 01-03, 02-01, 02-06, 02-04, 02-02
 - Trend: Up
 
 | Phase 01 P01 | 3min | 3 tasks | 11 files |
@@ -58,6 +58,7 @@ Progress: [██████░░░░] 56%
 | Phase 02-import-normalization-and-conflict-resolution P01 | 3min | 2 tasks | 12 files |
 | Phase 02-import-normalization-and-conflict-resolution P06 | 7min | 2 tasks | 10 files |
 | Phase 02-import-normalization-and-conflict-resolution P04 | 8 | 2 tasks | 10 files |
+| Phase 02-import-normalization-and-conflict-resolution P02 | 7min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,9 @@ Recent decisions affecting current work:
 - [Phase 02-import-normalization-and-conflict-resolution]: 冲突检测集中在 resolution-engine，importer 和 adapter 不承载冲突决策逻辑。
 - [Phase 02-import-normalization-and-conflict-resolution]: rename 使用 ledger 记录 originalArtifactId 与 finalArtifactId，不直接改写原始 artifact id。
 - [Phase 02-import-normalization-and-conflict-resolution]: detectAndRecommendImportConflicts 只基于 ImportReport 事实给出推荐，显式 override 由 resolveImportConflicts 的 userDecisions 应用。
+- [Phase 02-import-normalization-and-conflict-resolution]: 本地导入沿用 shared import-pipeline 端口，严格执行 local provider -> recognizer -> normalizer -> schema validation -> report builder。
+- [Phase 02-import-normalization-and-conflict-resolution]: recognizer 先消费显式 manifest，再回退到约定式 surface 识别，并把未识别与跳过项保留在显式 bucket。
+- [Phase 02-import-normalization-and-conflict-resolution]: normalizer 只负责 canonical package 与 recognition diagnostics，source/schema/conflicts 统一由 buildImportReport 组装。
 
 ### Pending Todos
 
@@ -91,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T10:04:52.404Z
-Stopped at: Completed 02-import-normalization-and-conflict-resolution-04-PLAN.md
+Last session: 2026-04-20T01:19:00.189Z
+Stopped at: Completed 02-import-normalization-and-conflict-resolution-02-PLAN.md
 Resume file: None

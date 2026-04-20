@@ -51,9 +51,9 @@ Plans:
 Plans:
 - [x] `02-01-PLAN.md` — 固定导入报告、冲突事实与交互式决策 contracts、schema、validator
 - [x] `02-06-PLAN.md` — 建立 shared import-pipeline ports、Phase 2 依赖基线与导入报告 contract regression tests
-- [ ] `02-02-PLAN.md` — 实现本地目录导入 vertical slice，输出 canonical package 与 segmented diagnostics
+- [x] `02-02-PLAN.md` — 实现本地目录导入 vertical slice，输出 canonical package 与 segmented diagnostics
 - [ ] `02-03-PLAN.md` — 实现 GitHub archive-first 导入 vertical slice，并用 `everything-claude-code` 样本验证
-- [ ] `02-04-PLAN.md` — 实现中央 resolution-engine，覆盖四类冲突、推荐动作与 decision ledger
+- [x] `02-04-PLAN.md` — 实现中央 resolution-engine，覆盖四类冲突、推荐动作与 decision ledger
 - [ ] `02-05-PLAN.md` — 接入 CLI 命令、结构化 report handoff、交互式 conflict prompt、四段式报告 formatter 与中文操作文档
 
 ### Phase 3: Codex/Cursor 适配与工件规划
@@ -98,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
-| 2. 导入、规范化与冲突决策 | 1/6 | In Progress | - |
+| 2. 导入、规范化与冲突决策 | 4/6 | In Progress | - |
 | 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |
