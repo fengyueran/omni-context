@@ -17,6 +17,14 @@ export interface RunOmniContextCliDependencies {
   writeStderr?: (output: string) => void;
 }
 
+function createCommandDependencies(
+  dependencies: RunOmniContextCliDependencies,
+): { writeStdout?: (output: string) => void } {
+  return {
+    writeStdout: dependencies.writeStdout,
+  };
+}
+
 function writeUsage(
   writeStdout: RunOmniContextCliDependencies["writeStdout"],
 ): void {
@@ -50,17 +58,20 @@ export async function runOmniContextCli(
 
   try {
     if (commandGroup === "import" && commandName === "local") {
-      await runImportLocalCommand(rest);
+      await runImportLocalCommand(rest, createCommandDependencies(dependencies));
       return 0;
     }
 
     if (commandGroup === "import" && commandName === "github") {
-      await runImportGithubCommand(rest);
+      await runImportGithubCommand(rest, createCommandDependencies(dependencies));
       return 0;
     }
 
     if (commandGroup === "resolve" && commandName === "conflicts") {
-      await runResolveConflictsCommand(rest);
+      await runResolveConflictsCommand(
+        rest,
+        createCommandDependencies(dependencies),
+      );
       return 0;
     }
 

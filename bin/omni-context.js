@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { cp, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -13,7 +12,9 @@ function createDiagnosticMessage(diagnostic) {
 
 async function loadRunOmniContextCli() {
   const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const tempDir = await mkdtemp(join(tmpdir(), "omni-context-cli-"));
+  const cacheRoot = resolve(projectRoot, "node_modules/.cache");
+  await mkdir(cacheRoot, { recursive: true });
+  const tempDir = await mkdtemp(join(cacheRoot, "omni-context-cli-"));
   const configPath = resolve(projectRoot, "tsconfig.json");
   const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
 
@@ -28,6 +29,7 @@ async function loadRunOmniContextCli() {
     {
       noEmit: false,
       outDir: tempDir,
+      rootDir: projectRoot,
       declaration: false,
       emitDeclarationOnly: false,
       sourceMap: false,
@@ -49,6 +51,10 @@ async function loadRunOmniContextCli() {
       diagnostics.map((diagnostic) => createDiagnosticMessage(diagnostic)).join("\n"),
     );
   }
+
+  await cp(resolve(projectRoot, "schema"), resolve(tempDir, "schema"), {
+    recursive: true,
+  });
 
   process.on("exit", () => {
     void rm(tempDir, { recursive: true, force: true });
