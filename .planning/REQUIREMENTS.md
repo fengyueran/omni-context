@@ -15,7 +15,7 @@
 ### 导入与规范化
 
 - [x] **IMPT-01**：用户可以从本地目录导入模块并转换为系统内部统一表示
-- [ ] **IMPT-02**：用户可以从 GitHub 仓库导入模块并转换为系统内部统一表示
+- [x] **IMPT-02**：用户可以从 GitHub 仓库导入模块并转换为系统内部统一表示
 - [x] **IMPT-03**：用户可以在导入后看到模块的来源信息、可识别能力和未识别内容的诊断结果
 - [x] **IMPT-04**：用户可以在导入阶段校验模块 manifest 是否满足系统 schema 要求
 
@@ -91,7 +91,7 @@
 | MODL-03 | Phase 1 | Complete |
 | MODL-04 | Phase 3 | Pending |
 | IMPT-01 | Phase 2 | Complete |
-| IMPT-02 | Phase 2 | Pending |
+| IMPT-02 | Phase 2 | Complete |
 | IMPT-03 | Phase 2 | Complete |
 | IMPT-04 | Phase 2 | Complete |
 | CNFL-01 | Phase 2 | Complete |

@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-import-normalization-and-conflict-resolution-02-PLAN.md
-last_updated: "2026-04-20T01:19:00.191Z"
+stopped_at: Completed 02-import-normalization-and-conflict-resolution-03-PLAN.md
+last_updated: "2026-04-20T01:33:45.995Z"
 last_activity: 2026-04-20
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 9
-  completed_plans: 7
-  percent: 78
+  completed_plans: 8
+  percent: 89
 ---
 
 # Project State
@@ -30,26 +30,26 @@ Plan: 5 of 6
 Status: Ready to execute
 Last activity: 2026-04-20
 
-Progress: [████████░░] 78%
+Progress: [█████████░] 89%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 7
-- Average duration: 5.0 min
-- Total execution time: 0.6 hours
+- Total plans completed: 8
+- Average duration: 5.4 min
+- Total execution time: 0.7 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
-| 02. 导入、规范化与冲突决策 | 4 | 25 min | 6.3 min |
+| 02. 导入、规范化与冲突决策 | 5 | 33 min | 6.6 min |
 
 **Recent Trend:**
 
-- Last 5 plans: 01-03, 02-01, 02-06, 02-04, 02-02
+- Last 5 plans: 02-01, 02-06, 02-04, 02-02, 02-03
 - Trend: Up
 
 | Phase 01 P01 | 3min | 3 tasks | 11 files |
@@ -59,6 +59,7 @@ Progress: [████████░░] 78%
 | Phase 02-import-normalization-and-conflict-resolution P06 | 7min | 2 tasks | 10 files |
 | Phase 02-import-normalization-and-conflict-resolution P04 | 8 | 2 tasks | 10 files |
 | Phase 02-import-normalization-and-conflict-resolution P02 | 7min | 2 tasks | 9 files |
+| Phase 02-import-normalization-and-conflict-resolution P03 | 8min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -83,6 +84,9 @@ Recent decisions affecting current work:
 - [Phase 02-import-normalization-and-conflict-resolution]: 本地导入沿用 shared import-pipeline 端口，严格执行 local provider -> recognizer -> normalizer -> schema validation -> report builder。
 - [Phase 02-import-normalization-and-conflict-resolution]: recognizer 先消费显式 manifest，再回退到约定式 surface 识别，并把未识别与跳过项保留在显式 bucket。
 - [Phase 02-import-normalization-and-conflict-resolution]: normalizer 只负责 canonical package 与 recognition diagnostics，source/schema/conflicts 统一由 buildImportReport 组装。
+- [Phase 02-import-normalization-and-conflict-resolution]: GitHub 导入先解析 ref 到 commit SHA，再下载 tarball 并复用本地快照 walker，避免走递归 Contents API。
+- [Phase 02-import-normalization-and-conflict-resolution]: report.source.snapshot.ref 保留用户输入，report.source.snapshot.resolvedRef 固定为可复现的 commit 锚点。
+- [Phase 02-import-normalization-and-conflict-resolution]: everything-claude-code 只作为录制 fixture 样本验证，不在 provider 或 use case 内写 repo 名特判。
 
 ### Pending Todos
 
@@ -95,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-20T01:19:00.189Z
-Stopped at: Completed 02-import-normalization-and-conflict-resolution-02-PLAN.md
+Last session: 2026-04-20T01:33:45.993Z
+Stopped at: Completed 02-import-normalization-and-conflict-resolution-03-PLAN.md
 Resume file: None
