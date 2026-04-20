@@ -1,8 +1,8 @@
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { importGithubCapabilityPackage } from "../../src/application/use-cases/import-github-capability-package.js";
 import {
   loadGithubSourceSnapshot,
   type GithubSourceProviderDependencies,
@@ -178,5 +178,61 @@ describe("github capability package import", () => {
     expect(requestedUrls.some((url) => url.includes("/tarball/"))).toBe(true);
     expect(requestedUrls.some((url) => url.includes("/contents/"))).toBe(false);
     expect(extractedTarballs).toHaveLength(1);
+  });
+
+  it("returns an import report with at least one normalized package from the ecc-shaped github fixture", async () => {
+    const { dependencies } = await createGithubProviderDependencies();
+    const report = await importGithubCapabilityPackage(
+      {
+        repo: "affaan-m/everything-claude-code",
+        ref: "main",
+      },
+      dependencies,
+    );
+
+    expect(report.source.snapshot.provider).toBe("github");
+    expect(report.packages.length).toBeGreaterThanOrEqual(1);
+    expect(report.packages[0]?.source.provider).toBe("github");
+    expect(
+      report.packages[0]?.artifacts.some(
+        (artifact) => artifact.payload.path === "skills/react-patterns/SKILL.md",
+      ),
+    ).toBe(true);
+  });
+
+  it("preserves the user-facing ref while pinning the resolved commit sha", async () => {
+    const { dependencies } = await createGithubProviderDependencies();
+    const report = await importGithubCapabilityPackage(
+      {
+        repo: "affaan-m/everything-claude-code",
+        ref: "main",
+      },
+      dependencies,
+    );
+
+    expect(report.source.snapshot.ref).toBe("main");
+    expect(report.source.snapshot.resolvedRef).toBe(
+      "1234567890abcdef1234567890abcdef12345678",
+    );
+  });
+
+  it("surfaces mapped unmapped and skipped recognition facts from the sample archive", async () => {
+    const { dependencies } = await createGithubProviderDependencies();
+    const report = await importGithubCapabilityPackage(
+      {
+        repo: "affaan-m/everything-claude-code",
+        ref: "main",
+      },
+      dependencies,
+    );
+
+    expect(report.recognition.mapped.count).toBeGreaterThan(0);
+    expect(report.recognition.mapped.items.map((item) => item.path)).toContain(
+      "manifests/install-modules.json",
+    );
+    expect(
+      report.recognition.unmapped.items.map((item) => item.path),
+    ).toContain("unknown-notes.txt");
+    expect(report.recognition.skipped.count).toBeGreaterThan(0);
   });
 });
