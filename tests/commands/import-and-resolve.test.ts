@@ -2,14 +2,14 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { formatImportReport } from "../../src/cli/format-import-report.js";
+import { promptForConflictResolution } from "../../src/cli/prompt-for-conflict-resolution.js";
+import { runImportGithubCommand } from "../../src/commands/import/github.js";
+import { runImportLocalCommand } from "../../src/commands/import/local.js";
+import { runResolveConflictsCommand } from "../../src/commands/resolve/conflicts.js";
 import type { CapabilityPackage } from "../../src/domain/contracts/capability-package.js";
 import type { ImportConflict } from "../../src/domain/contracts/import-conflict.js";
 import type { ImportReport } from "../../src/domain/contracts/import-report.js";
-import { runResolveConflictsCommand } from "../../src/commands/resolve/conflicts.js";
-import { promptForConflictResolution } from "../../src/cli/prompt-for-conflict-resolution.js";
-import { formatImportReport } from "../../src/cli/format-import-report.js";
-import { runImportGithubCommand } from "../../src/commands/import/github.js";
-import { runImportLocalCommand } from "../../src/commands/import/local.js";
 import { OmniContextError } from "../../src/shared/errors/omni-context-error.js";
 
 function createPackage(sourceProvider: "local" | "github"): CapabilityPackage {
@@ -24,7 +24,28 @@ function createPackage(sourceProvider: "local" | "github"): CapabilityPackage {
       provider: sourceProvider,
       ref: sourceProvider === "local" ? "/tmp/local-source" : "owner/repo#main",
     },
-    artifacts: [],
+    artifacts: [
+      {
+        id: `${sourceProvider}-artifact`,
+        kind: "skill",
+        targets: [
+          {
+            target: "codex-cli",
+            supportStatus: "native",
+          },
+        ],
+        payload: {
+          path: `skills/${sourceProvider}-artifact/SKILL.md`,
+        },
+        provenance: {
+          sourceProvider,
+          sourceRef:
+            sourceProvider === "local"
+              ? "/tmp/local-source"
+              : "owner/repo#main",
+        },
+      },
+    ],
     dependencies: [],
     compatibility: {
       "codex-cli": "native",
@@ -153,7 +174,9 @@ describe("Phase 2 import commands", () => {
       },
     );
 
-    expect(result.output).toContain("resolvedRef=1234567890abcdef1234567890abcdef12345678");
+    expect(result.output).toContain(
+      "resolvedRef=1234567890abcdef1234567890abcdef12345678",
+    );
     expect(result.output).toContain("mapped=2");
     expect(result.output).toContain("partial=1");
     expect(result.output).toContain("unmapped=1");
@@ -165,11 +188,16 @@ describe("Phase 2 import commands", () => {
     const outputDirectory = await mkdtemp(join(tmpdir(), "omni-command-test-"));
     const outputPath = join(outputDirectory, "report.json");
 
-    await runImportLocalCommand(["--path", "/tmp/local-source", "--output", outputPath], {
-      importLocalCapabilityPackage: async () => report,
-    });
+    await runImportLocalCommand(
+      ["--path", "/tmp/local-source", "--output", outputPath],
+      {
+        importLocalCapabilityPackage: async () => report,
+      },
+    );
 
-    const persisted = JSON.parse(await readFile(outputPath, "utf8")) as ImportReport;
+    const persisted = JSON.parse(
+      await readFile(outputPath, "utf8"),
+    ) as ImportReport;
 
     expect(persisted).toEqual(report);
   });
@@ -207,7 +235,7 @@ describe("Phase 2 conflict resolution command", () => {
       {
         conflictKey: "name:codex-cli:shared-rule",
         type: "name",
-        severity: "warn",
+        severity: "warning",
         message: "Two sources provide shared-rule.",
         recommendedAction: "rename",
         candidates: [
@@ -241,7 +269,7 @@ describe("Phase 2 conflict resolution command", () => {
       {
         conflictKey: "name:codex-cli:shared-rule",
         type: "name",
-        severity: "warn",
+        severity: "warning",
         message: "Two sources provide shared-rule.",
         recommendedAction: "rename",
         candidates: [
@@ -312,14 +340,16 @@ describe("Phase 2 conflict resolution command", () => {
 
   it("loads the report file, detects conflicts before prompting, and resolves using the prompt handoff only", async () => {
     const report = createReport("github");
-    const outputDirectory = await mkdtemp(join(tmpdir(), "omni-resolve-command-"));
+    const outputDirectory = await mkdtemp(
+      join(tmpdir(), "omni-resolve-command-"),
+    );
     const inputPath = join(outputDirectory, "import-report.json");
     const callOrder: string[] = [];
     const detectedConflicts: ImportConflict[] = [
       {
         conflictKey: "target-support:cursor:shared-agent",
         type: "target-support",
-        severity: "warn",
+        severity: "warning",
         message: "Support differs across sources.",
         recommendedAction: "override",
         target: "cursor",

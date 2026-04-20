@@ -2,9 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 
-import {
-  importLocalCapabilityPackage as defaultImportLocalCapabilityPackage,
-} from "../../application/use-cases/import-local-capability-package.js";
+import { importLocalCapabilityPackage as defaultImportLocalCapabilityPackage } from "../../application/use-cases/import-local-capability-package.js";
 import { formatImportReport } from "../../cli/format-import-report.js";
 import type { ImportReport } from "../../domain/contracts/import-report.js";
 
@@ -69,8 +67,7 @@ export async function runImportLocalCommand(
   dependencies.writeStdout?.(`${output}\n`);
 
   if (parsed.values.output) {
-    const writeReportFile =
-      dependencies.writeReportFile ?? persistImportReport;
+    const writeReportFile = dependencies.writeReportFile ?? persistImportReport;
 
     await writeReportFile(parsed.values.output, report);
   }
