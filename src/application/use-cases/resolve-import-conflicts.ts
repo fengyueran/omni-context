@@ -1,18 +1,18 @@
+import type { EffectiveConfigView } from "../../domain/contracts/effective-config-view.js";
 import type { ImportConflict } from "../../domain/contracts/import-conflict.js";
 import type { ImportReport } from "../../domain/contracts/import-report.js";
 import type { InteractiveResolutionDecision } from "../../domain/contracts/interactive-resolution.js";
-import type { EffectiveConfigView } from "../../domain/contracts/effective-config-view.js";
 import type { ResolutionDecision } from "../../domain/contracts/resolution-decision.js";
 import { validateInteractiveResolutionDecision } from "../../domain/contracts/validators/validate-interactive-resolution-decision.js";
 import {
-  applyResolutionLedger,
+  type ResolutionLedgerEntry,
   applyRecommendedResolutionActions,
+  applyResolutionLedger,
   buildConflictExplanations,
   detectNameConflicts,
   detectPathConflicts,
   detectTargetSupportConflicts,
   detectVersionConflicts,
-  type ResolutionLedgerEntry,
 } from "../../resolution-engine/index.js";
 
 export interface DetectAndRecommendImportConflictsResult {

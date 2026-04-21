@@ -18,8 +18,7 @@ interface ResolutionLedgerEntryBase {
   target: TargetId;
 }
 
-export interface RenameResolutionLedgerEntry
-  extends ResolutionLedgerEntryBase {
+export interface RenameResolutionLedgerEntry extends ResolutionLedgerEntryBase {
   action: "rename";
   originalArtifactId: string;
   finalArtifactId: string;
@@ -148,7 +147,9 @@ function toLedgerEntry(
     artifactId:
       conflict.candidates.find((candidate) => {
         return candidate.source === decision.selectedSource;
-      })?.artifactId ?? conflict.candidates[0]?.artifactId ?? decision.conflictKey,
+      })?.artifactId ??
+      conflict.candidates[0]?.artifactId ??
+      decision.conflictKey,
     selectedSource: decision.selectedSource,
     overriddenSources: decision.overriddenSources,
   };

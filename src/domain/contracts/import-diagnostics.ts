@@ -51,7 +51,12 @@ export interface ImportRecognitionBucket {
 /**
  * Recognition diagnostics preserve mapped, partial, unmapped, and skipped explicitly.
  */
-export interface ImportRecognitionDiagnostics { mapped: ImportRecognitionBucket; partial: ImportRecognitionBucket; unmapped: ImportRecognitionBucket; skipped: ImportRecognitionBucket; }
+export interface ImportRecognitionDiagnostics {
+  mapped: ImportRecognitionBucket;
+  partial: ImportRecognitionBucket;
+  unmapped: ImportRecognitionBucket;
+  skipped: ImportRecognitionBucket;
+}
 
 /**
  * Schema validation error surfaced during import instead of install time.
@@ -83,4 +88,9 @@ export interface ImportConflictDiagnostics {
 /**
  * Segmented diagnostics returned by every import operation.
  */
-export interface ImportDiagnostics { source: ImportSourceDiagnostics; recognition: ImportRecognitionDiagnostics; schema: ImportSchemaDiagnostics; conflicts: ImportConflictDiagnostics; }
+export interface ImportDiagnostics {
+  source: ImportSourceDiagnostics;
+  recognition: ImportRecognitionDiagnostics;
+  schema: ImportSchemaDiagnostics;
+  conflicts: ImportConflictDiagnostics;
+}

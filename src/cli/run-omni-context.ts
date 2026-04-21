@@ -1,5 +1,7 @@
+import { runGenerateTargetsCommand as defaultRunGenerateTargetsCommand } from "../commands/generate/targets.js";
 import { runImportGithubCommand as defaultRunImportGithubCommand } from "../commands/import/github.js";
 import { runImportLocalCommand as defaultRunImportLocalCommand } from "../commands/import/local.js";
+import { runReportSupportCommand as defaultRunReportSupportCommand } from "../commands/report/support.js";
 import { runResolveConflictsCommand as defaultRunResolveConflictsCommand } from "../commands/resolve/conflicts.js";
 
 const usageText = [
@@ -7,11 +9,15 @@ const usageText = [
   "  omni-context import local --path <directory> [--subpath <subpath>] [--output <report-file>]",
   "  omni-context import github --repo <owner/repo> [--ref <ref>] [--subpath <subpath>] [--output <report-file>]",
   "  omni-context resolve conflicts --input <report-file>",
+  "  omni-context generate targets --input <report-file> [--decisions <decision-file>] [--target <codex-cli|cursor|all>] [--output <plan-file>]",
+  "  omni-context report support --input <plan-file>",
 ].join("\n");
 
 export interface RunOmniContextCliDependencies {
+  runGenerateTargetsCommand?: typeof defaultRunGenerateTargetsCommand;
   runImportLocalCommand?: typeof defaultRunImportLocalCommand;
   runImportGithubCommand?: typeof defaultRunImportGithubCommand;
+  runReportSupportCommand?: typeof defaultRunReportSupportCommand;
   runResolveConflictsCommand?: typeof defaultRunResolveConflictsCommand;
   writeStdout?: (output: string) => void;
   writeStderr?: (output: string) => void;
@@ -47,10 +53,14 @@ export async function runOmniContextCli(
   argv: string[],
   dependencies: RunOmniContextCliDependencies = {},
 ): Promise<number> {
+  const runGenerateTargetsCommand =
+    dependencies.runGenerateTargetsCommand ?? defaultRunGenerateTargetsCommand;
   const runImportLocalCommand =
     dependencies.runImportLocalCommand ?? defaultRunImportLocalCommand;
   const runImportGithubCommand =
     dependencies.runImportGithubCommand ?? defaultRunImportGithubCommand;
+  const runReportSupportCommand =
+    dependencies.runReportSupportCommand ?? defaultRunReportSupportCommand;
   const runResolveConflictsCommand =
     dependencies.runResolveConflictsCommand ??
     defaultRunResolveConflictsCommand;
@@ -58,17 +68,39 @@ export async function runOmniContextCli(
 
   try {
     if (commandGroup === "import" && commandName === "local") {
-      await runImportLocalCommand(rest, createCommandDependencies(dependencies));
+      await runImportLocalCommand(
+        rest,
+        createCommandDependencies(dependencies),
+      );
       return 0;
     }
 
     if (commandGroup === "import" && commandName === "github") {
-      await runImportGithubCommand(rest, createCommandDependencies(dependencies));
+      await runImportGithubCommand(
+        rest,
+        createCommandDependencies(dependencies),
+      );
       return 0;
     }
 
     if (commandGroup === "resolve" && commandName === "conflicts") {
       await runResolveConflictsCommand(
+        rest,
+        createCommandDependencies(dependencies),
+      );
+      return 0;
+    }
+
+    if (commandGroup === "generate" && commandName === "targets") {
+      await runGenerateTargetsCommand(
+        rest,
+        createCommandDependencies(dependencies),
+      );
+      return 0;
+    }
+
+    if (commandGroup === "report" && commandName === "support") {
+      await runReportSupportCommand(
         rest,
         createCommandDependencies(dependencies),
       );

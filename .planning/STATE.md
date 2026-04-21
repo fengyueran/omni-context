@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Completed 02-import-normalization-and-conflict-resolution
-last_updated: "2026-04-20T03:05:00Z"
-last_activity: 2026-04-20
+status: ready_to_plan
+stopped_at: Phase 03 complete
+last_updated: "2026-04-21T03:30:00Z"
+last_activity: 2026-04-21 -- Phase 03 completed
 progress:
   total_phases: 5
-  completed_phases: 2
-  total_plans: 10
-  completed_plans: 10
+  completed_phases: 3
+  total_plans: 14
+  completed_plans: 14
   percent: 100
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** 让一套可复用的 AI 工程能力能够在多个 AI 编码工具之间被统一安装、统一管理、统一更新，并在冲突出现时可控地解决。
-**Current focus:** Phase 03 — codex-cursor-adaptation-and-artifact-planning
+**Current focus:** Phase 04 — lifecycle
 
 ## Current Position
 
-Phase: 03 (codex-cursor-adaptation-and-artifact-planning) — READY TO PLAN
+Phase: 04 (lifecycle) — READY TO PLAN
 Plan: 0 of TBD
-Status: Phase 02 complete; awaiting Phase 03 planning
-Last activity: 2026-04-20
+Status: Phase 03 completed; next step is Phase 4 planning
+Last activity: 2026-04-21 -- Phase 03 completed
 
 Progress: [██████████] 100%
 
@@ -36,9 +36,9 @@ Progress: [██████████] 100%
 
 **Velocity:**
 
-- Total plans completed: 10
-- Average duration: 5.7 min
-- Total execution time: 1.0 hours
+- Total plans completed: 14
+- Average duration: 5.4 min
+- Total execution time: 1.3 hours
 
 **By Phase:**
 
@@ -46,10 +46,11 @@ Progress: [██████████] 100%
 |-------|-------|-------|----------|
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
 | 02. 导入、规范化与冲突决策 | 7/7 | 47 min | 6.7 min |
+| 03. Codex/Cursor 适配与工件规划 | 4/4 | 18 min | 4.5 min |
 
 **Recent Trend:**
 
-- Last 5 plans: 02-07, 02-06, 02-04, 02-02, 02-03
+- Last 5 plans: 03-04, 03-03, 03-02, 03-01, 02-07
 - Trend: Up
 
 | Phase 01 P01 | 3min | 3 tasks | 11 files |
@@ -62,6 +63,10 @@ Progress: [██████████] 100%
 | Phase 02-import-normalization-and-conflict-resolution P03 | 8min | 2 tasks | 8 files |
 | Phase 02-import-normalization-and-conflict-resolution P05 | 9min | 2 tasks | 8 files |
 | Phase 02-import-normalization-and-conflict-resolution P07 | 5min | 2 tasks | 4 files |
+| Phase 03-codex-cursor P01 | 31min | 2 tasks | 9 files |
+| Phase 03-codex-cursor P02 | 6min | 2 tasks | 6 files |
+| Phase 03-codex-cursor P03 | 5min | 2 tasks | 6 files |
+| Phase 03-codex-cursor P04 | 7min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -95,6 +100,10 @@ Recent decisions affecting current work:
 - [Phase 02 gap closure]: 02-07 将用薄顶层 router + npm bin 暴露现有 handlers，不在本阶段把 command files 重写为 oclif class tree。
 - [Phase 02-import-normalization-and-conflict-resolution]: 02-07 继续沿用现有 handler 合同，只补一层薄 router，不在 Phase 2 内重写成 oclif class tree。
 - [Phase 02-import-normalization-and-conflict-resolution]: 真实 bin 通过临时编译 TypeScript 到 node_modules/.cache 运行，避免为本阶段额外引入构建发布链路。
+- [Phase 03-codex-cursor]: target planning layer 现在固定为 `TargetPlanningInput -> TargetPlanningReport`，supportStatus 与 renderMode 分离建模。
+- [Phase 03-codex-cursor]: `codex-cli` 规划 surface 固定为 `AGENTS.md`、`.codex/config.toml` 与 `.codex/skills/<slug>/SKILL.md`，project-level config 需要 trust gate 说明。
+- [Phase 03-codex-cursor]: `cursor` 规划 surface 固定为 `.cursor/rules/*.mdc`、`.cursor/mcp.json` 与 root `AGENTS.md` passthrough，`.cursorrules` 不进入输出。
+- [Phase 03-codex-cursor]: `generate targets` / `report support` 成为 Phase 3 的正式 CLI surface，继续保持 thin router + planning contract handoff。
 
 ### Pending Todos
 
@@ -102,11 +111,10 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 3]: `Codex CLI` 与 `Cursor` 的适配细节在实现前仍需按最新官方行为复核。
 - [Phase 5]: `Claude Code` 扩展缝与 MCP 合并边界需要在进入该阶段前再做一次专项确认。
 
 ## Session Continuity
 
-Last session: 2026-04-20T03:05:00Z
-Stopped at: Completed 02-import-normalization-and-conflict-resolution
-Resume file: None
+Last session: 2026-04-21T02:38:44.162Z
+Stopped at: Phase 03 complete
+Resume file: .planning/ROADMAP.md

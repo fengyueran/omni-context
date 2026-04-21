@@ -1,4 +1,7 @@
-import type { ArtifactNode, TargetId } from "../../domain/contracts/artifact-node.js";
+import type {
+  ArtifactNode,
+  TargetId,
+} from "../../domain/contracts/artifact-node.js";
 import type {
   ImportConflict,
   ImportConflictCandidate,
@@ -41,7 +44,9 @@ export function detectNameConflicts(report: ImportReport): ImportConflict[] {
         const conflictKey = `name:${target}:${artifactId}`;
         const candidates = candidatesByTargetAndId.get(conflictKey) ?? [];
 
-        candidates.push(createCandidate(capabilityPackage.id, artifact, target));
+        candidates.push(
+          createCandidate(capabilityPackage.id, artifact, target),
+        );
         candidatesByTargetAndId.set(conflictKey, candidates);
       }
     }
