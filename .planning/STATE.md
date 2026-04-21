@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: ready_to_plan
-stopped_at: Phase 03 complete
-last_updated: "2026-04-21T03:30:00Z"
-last_activity: 2026-04-21 -- Phase 03 completed
+stopped_at: Phase 04 context gathered
+last_updated: "2026-04-21T05:35:51Z"
+last_activity: 2026-04-21 -- Phase 04 context gathered
 progress:
   total_phases: 5
   completed_phases: 3
@@ -27,8 +27,8 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 Phase: 04 (lifecycle) — READY TO PLAN
 Plan: 0 of TBD
-Status: Phase 03 completed; next step is Phase 4 planning
-Last activity: 2026-04-21 -- Phase 03 completed
+Status: Phase 04 context gathered; next step is Phase 4 planning
+Last activity: 2026-04-21 -- Phase 04 context gathered
 
 Progress: [██████████] 100%
 
@@ -104,6 +104,9 @@ Recent decisions affecting current work:
 - [Phase 03-codex-cursor]: `codex-cli` 规划 surface 固定为 `AGENTS.md`、`.codex/config.toml` 与 `.codex/skills/<slug>/SKILL.md`，project-level config 需要 trust gate 说明。
 - [Phase 03-codex-cursor]: `cursor` 规划 surface 固定为 `.cursor/rules/*.mdc`、`.cursor/mcp.json` 与 root `AGENTS.md` passthrough，`.cursorrules` 不进入输出。
 - [Phase 03-codex-cursor]: `generate targets` / `report support` 成为 Phase 3 的正式 CLI surface，继续保持 thin router + planning contract handoff。
+- [Phase 04-lifecycle]: lifecycle 命令必须统一遵循 `plan -> diff -> apply`，默认先给 dry-run / diff preview，再进入真实写入。
+- [Phase 04-lifecycle]: install/sync/update/repair/uninstall/doctor 共用中央 state-store 与 transaction log，已安装状态不靠宿主文件临时扫描。
+- [Phase 04-lifecycle]: rollback 以成功事务快照为锚点，repair 只处理受管 ownership 路径，doctor 默认只读并输出 trust/drift/ownership explain。
 
 ### Pending Todos
 
@@ -115,6 +118,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-21T02:38:44.162Z
-Stopped at: Phase 03 complete
-Resume file: .planning/ROADMAP.md
+Last session: 2026-04-21T05:35:51Z
+Stopped at: Phase 04 context gathered
+Resume file: .planning/phases/04-lifecycle/04-CONTEXT.md
