@@ -39,6 +39,32 @@ export type {
 } from "./resolution-decision.js";
 export type { OwnershipClaim, ResolvedLockfile } from "./resolved-lockfile.js";
 export { serializeResolvedLockfile } from "./resolved-lockfile.js";
+export {
+  managedInstallStatuses,
+  managedInstallationStateSchemaVersion,
+} from "./managed-installation-state.js";
+export type {
+  LastSuccessfulTransaction,
+  ManagedArtifactRecord,
+  ManagedInstallationRecord,
+  ManagedInstallationState,
+  ManagedInstallStatus,
+} from "./managed-installation-state.js";
+export {
+  lifecycleDiagnosticSeverities,
+  lifecycleTransactionActions,
+  lifecycleTransactionSchemaVersion,
+  lifecycleTransactionStatuses,
+} from "./lifecycle-transaction.js";
+export type {
+  LifecycleBackupPointer,
+  LifecycleDiagnostic,
+  LifecycleDiagnosticSeverity,
+  LifecycleTransaction,
+  LifecycleTransactionAction,
+  LifecycleTransactionRow,
+  LifecycleTransactionStatus,
+} from "./lifecycle-transaction.js";
 export type { TargetPlanningInput } from "./target-planning-input.js";
 export {
   targetPlanningSchemaVersion,
@@ -54,4 +80,6 @@ export type {
 } from "./target-artifact-plan.js";
 export { validateImportReport } from "./validators/validate-import-report.js";
 export { validateInteractiveResolutionDecision } from "./validators/validate-interactive-resolution-decision.js";
+export { validateLifecycleTransaction } from "./validators/validate-lifecycle-transaction.js";
+export { validateManagedInstallationState } from "./validators/validate-managed-installation-state.js";
 export { validateTargetArtifactPlan } from "./validators/validate-target-artifact-plan.js";

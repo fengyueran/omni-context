@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/managed-installation-state.schema.json",
+  "title": "ManagedInstallationState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "manifestDigest",
+    "sourceDigest",
+    "appliedPlanningDigest",
+    "installations",
+    "managedArtifacts",
+    "lastSuccessfulTransaction"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifestDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appliedPlanningDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "installations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/installationRecord"
+      }
+    },
+    "managedArtifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/managedArtifact"
+      }
+    },
+    "lastSuccessfulTransaction": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/lastSuccessfulTransaction"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "targetId": {
+      "type": "string",
+      "enum": ["codex-cli", "cursor", "claude-code"]
+    },
+    "scopeName": {
+      "type": "string",
+      "enum": ["global", "project"]
+    },
+    "installStatus": {
+      "type": "string",
+      "enum": ["planned", "installed", "drifted", "failed"]
+    },
+    "ownershipMode": {
+      "type": "string",
+      "enum": [
+        "authoritative-state",
+        "generated-artifact",
+        "user-owned-overlay"
+      ]
+    },
+    "lastSuccessfulTransaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transactionId",
+        "appliedAt",
+        "planningDigest",
+        "scope",
+        "targets"
+      ],
+      "properties": {
+        "transactionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appliedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planningDigest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/scopeName"
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/targetId"
+          }
+        }
+      }
+    },
+    "installationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moduleId",
+        "sourceRef",
+        "versionDigest",
+        "scope",
+        "targets",
+        "status",
+        "planningDigest",
+        "installedArtifacts"
+      ],
+      "properties": {
+        "moduleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionDigest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/scopeName"
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/targetId"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/installStatus"
+        },
+        "planningDigest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "installedArtifacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "managedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactId",
+        "target",
+        "scope",
+        "outputPath",
+        "artifactType",
+        "ownershipMode",
+        "deleteOnUninstall",
+        "reasonCode",
+        "selectedSource",
+        "inputArtifacts",
+        "lastAppliedTransactionId"
+      ],
+      "properties": {
+        "artifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "$ref": "#/$defs/targetId"
+        },
+        "scope": {
+          "$ref": "#/$defs/scopeName"
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownershipMode": {
+          "$ref": "#/$defs/ownershipMode"
+        },
+        "deleteOnUninstall": {
+          "type": "boolean"
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selectedSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputArtifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "lastAppliedTransactionId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

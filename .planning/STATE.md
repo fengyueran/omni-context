@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Phase 03 complete
-last_updated: "2026-04-21T03:30:00Z"
-last_activity: 2026-04-21 -- Phase 03 completed
+status: ready_to_discuss
+stopped_at: Phase 04 complete
+last_updated: "2026-04-21T07:35:00.000Z"
+last_activity: 2026-04-21 -- Phase 04 completed
 progress:
   total_phases: 5
-  completed_phases: 3
-  total_plans: 14
-  completed_plans: 14
+  completed_phases: 4
+  total_plans: 19
+  completed_plans: 19
   percent: 100
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** 让一套可复用的 AI 工程能力能够在多个 AI 编码工具之间被统一安装、统一管理、统一更新，并在冲突出现时可控地解决。
-**Current focus:** Phase 04 — lifecycle
+**Current focus:** Phase 05 — MCP safety + Claude seam
 
 ## Current Position
 
-Phase: 04 (lifecycle) — READY TO PLAN
+Phase: 05 (mcp-safety-and-claude-extension-seam) — READY TO DISCUSS
 Plan: 0 of TBD
-Status: Phase 03 completed; next step is Phase 4 planning
-Last activity: 2026-04-21 -- Phase 03 completed
+Status: Phase 04 complete; next step is Phase 05 discussion
+Last activity: 2026-04-21 -- Phase 04 completed
 
 Progress: [██████████] 100%
 
@@ -36,9 +36,9 @@ Progress: [██████████] 100%
 
 **Velocity:**
 
-- Total plans completed: 14
-- Average duration: 5.4 min
-- Total execution time: 1.3 hours
+- Total plans completed: 19
+- Average duration: 5.8 min
+- Total execution time: 1.9 hours
 
 **By Phase:**
 
@@ -47,10 +47,11 @@ Progress: [██████████] 100%
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
 | 02. 导入、规范化与冲突决策 | 7/7 | 47 min | 6.7 min |
 | 03. Codex/Cursor 适配与工件规划 | 4/4 | 18 min | 4.5 min |
+| 04. 安装、同步与可恢复生命周期 | 5/5 | 59 min | 11.8 min |
 
 **Recent Trend:**
 
-- Last 5 plans: 03-04, 03-03, 03-02, 03-01, 02-07
+- Last 5 plans: 04-05, 04-04, 04-03, 04-02, 04-01
 - Trend: Up
 
 | Phase 01 P01 | 3min | 3 tasks | 11 files |
@@ -67,6 +68,11 @@ Progress: [██████████] 100%
 | Phase 03-codex-cursor P02 | 6min | 2 tasks | 6 files |
 | Phase 03-codex-cursor P03 | 5min | 2 tasks | 6 files |
 | Phase 03-codex-cursor P04 | 7min | 2 tasks | 9 files |
+| Phase 04 lifecycle P01 | 12min | 2 tasks | 12 files |
+| Phase 04 lifecycle P02 | 11min | 2 tasks | 14 files |
+| Phase 04 lifecycle P03 | 10min | 2 tasks | 11 files |
+| Phase 04 lifecycle P04 | 12min | 2 tasks | 10 files |
+| Phase 04 lifecycle P05 | 14min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -104,6 +110,13 @@ Recent decisions affecting current work:
 - [Phase 03-codex-cursor]: `codex-cli` 规划 surface 固定为 `AGENTS.md`、`.codex/config.toml` 与 `.codex/skills/<slug>/SKILL.md`，project-level config 需要 trust gate 说明。
 - [Phase 03-codex-cursor]: `cursor` 规划 surface 固定为 `.cursor/rules/*.mdc`、`.cursor/mcp.json` 与 root `AGENTS.md` passthrough，`.cursorrules` 不进入输出。
 - [Phase 03-codex-cursor]: `generate targets` / `report support` 成为 Phase 3 的正式 CLI surface，继续保持 thin router + planning contract handoff。
+- [Phase 04-lifecycle]: lifecycle 命令必须统一遵循 `plan -> diff -> apply`，默认先给 dry-run / diff preview，再进入真实写入。
+- [Phase 04-lifecycle]: install/sync/update/repair/uninstall/doctor 共用中央 state-store 与 transaction log，已安装状态不靠宿主文件临时扫描。
+- [Phase 04-lifecycle]: rollback 以成功事务快照为锚点，repair 只处理受管 ownership 路径，doctor 默认只读并输出 trust/drift/ownership explain。
+- [Phase 04-lifecycle]: Phase 4 计划被拆为 5 个 plans，顺序为 foundation → install/status → sync/update → rollback/repair/uninstall → doctor/router/docs。
+- [Phase 04-lifecycle]: `ManagedInstallationState` 与 `LifecycleTransaction` 被固定为 Phase 4 lifecycle 的共享 foundation，preview builder 统一按 `target -> outputPath -> artifactId` 输出。
+- [Phase 04-lifecycle]: state-store 现在统一使用 SQLite + lifecycle session 保存 current/previous planning 和 state，为 rollback 与 rebuild 提供单一持久化入口。
+- [Phase 04-lifecycle]: lifecycle CLI surface 已完整暴露为 install, list installed, sync, update, rollback, repair, uninstall, doctor，并统一保持 preview-first。
 
 ### Pending Todos
 
@@ -115,6 +128,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-21T02:38:44.162Z
-Stopped at: Phase 03 complete
+Last session: 2026-04-21T07:35:00.000Z
+Stopped at: Phase 04 complete
 Resume file: .planning/ROADMAP.md

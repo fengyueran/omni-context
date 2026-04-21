@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/lifecycle-transaction.schema.json",
+  "title": "LifecycleTransaction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "transactionId",
+    "createdAt",
+    "planningDigest",
+    "scope",
+    "targets",
+    "rows",
+    "touchedPaths",
+    "backupPointers",
+    "status",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "transactionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planningDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "$ref": "#/$defs/scopeName"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/targetId"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transactionRow"
+      }
+    },
+    "touchedPaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "backupPointers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/backupPointer"
+      }
+    },
+    "status": {
+      "$ref": "#/$defs/transactionStatus"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "previousTransactionId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "targetId": {
+      "type": "string",
+      "enum": ["codex-cli", "cursor", "claude-code"]
+    },
+    "scopeName": {
+      "type": "string",
+      "enum": ["global", "project"]
+    },
+    "ownershipMode": {
+      "type": "string",
+      "enum": [
+        "authoritative-state",
+        "generated-artifact",
+        "user-owned-overlay"
+      ]
+    },
+    "transactionAction": {
+      "type": "string",
+      "enum": ["create", "update", "delete", "keep"]
+    },
+    "transactionStatus": {
+      "type": "string",
+      "enum": ["preview", "applied", "rolled-back", "failed"]
+    },
+    "diagnosticSeverity": {
+      "type": "string",
+      "enum": ["info", "warning", "error"]
+    },
+    "transactionRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactId",
+        "target",
+        "scope",
+        "action",
+        "outputPath",
+        "artifactType",
+        "ownershipMode",
+        "deleteOnUninstall",
+        "reasonCode",
+        "reason",
+        "selectedSource",
+        "inputArtifacts"
+      ],
+      "properties": {
+        "artifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "$ref": "#/$defs/targetId"
+        },
+        "scope": {
+          "$ref": "#/$defs/scopeName"
+        },
+        "action": {
+          "$ref": "#/$defs/transactionAction"
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownershipMode": {
+          "$ref": "#/$defs/ownershipMode"
+        },
+        "deleteOnUninstall": {
+          "type": "boolean"
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selectedSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputArtifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "backupPointer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "snapshotPath"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshotPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checksum": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "code", "message"],
+      "properties": {
+        "severity": {
+          "$ref": "#/$defs/diagnosticSeverity"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "$ref": "#/$defs/targetId"
+        }
+      }
+    }
+  }
+}
