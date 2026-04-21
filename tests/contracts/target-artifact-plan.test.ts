@@ -109,11 +109,7 @@ describe("target artifact planning contracts", () => {
         plan.artifactId,
       ]),
     ).toEqual([
-      [
-        "codex-cli",
-        "AGENTS.md",
-        "ecc-core/instruction/project-guide",
-      ],
+      ["codex-cli", "AGENTS.md", "ecc-core/instruction/project-guide"],
       [
         "cursor",
         ".cursor/rules/react-patterns.mdc",

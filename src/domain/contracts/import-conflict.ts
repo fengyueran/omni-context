@@ -1,7 +1,7 @@
 import type { TargetId } from "./artifact-node.js";
+import type { InteractiveResolutionAction } from "./interactive-resolution.js";
 import type { ResolutionRisk } from "./resolution-decision.js";
 import type { SupportStatus } from "./support-status.js";
-import type { InteractiveResolutionAction } from "./interactive-resolution.js";
 
 /**
  * Supported import conflict kinds detected before target writes begin.

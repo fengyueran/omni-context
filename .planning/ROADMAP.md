@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: 统一模块契约与作用域基线** - 先建立统一 manifest、lockfile 与作用域模型，作为后续解析与安装的单一真相源。 (completed 2026-04-16)
 - [x] **Phase 2: 导入、规范化与冲突决策** - 把本地和 GitHub 模块归一为内部模型，并在安装前完成冲突检测与决策。 (completed 2026-04-20)
-- [ ] **Phase 3: Codex/Cursor 适配与工件规划** - 用同一套统一模型生成 `Codex CLI` 与 `Cursor` 所需工件和支持级别报告。
+- [x] **Phase 3: Codex/Cursor 适配与工件规划** - 用同一套统一模型生成 `Codex CLI` 与 `Cursor` 所需工件和支持级别报告。 (completed 2026-04-21)
 - [ ] **Phase 4: 安装、同步与可恢复生命周期** - 让生成结果进入真实环境，并具备 dry-run、回滚、修复和诊断能力。
 - [ ] **Phase 5: MCP 安全合并与 Claude 扩展缝** - 收紧受管 MCP 合并边界，同时为未来 `Claude Code` 接入保留明确扩展位。
 
@@ -71,9 +71,9 @@ Plans:
 
 Plans:
 - [x] `03-01-PLAN.md` — 固定 target-planning contracts、validator、共享 use case skeleton 与中文设计文档
-- [ ] `03-02-PLAN.md` — 实现 `codex-cli` adapter，规划 `AGENTS.md`、`.codex/config.toml`、skills 与 MCP entries
-- [ ] `03-03-PLAN.md` — 实现 `cursor` adapter，规划 `.cursor/rules/*.mdc`、root `AGENTS.md` 与 `.cursor/mcp.json`
-- [ ] `03-04-PLAN.md` — 接入 `generate/report` CLI、格式化 support report、中文文档与回归测试
+- [x] `03-02-PLAN.md` — 实现 `codex-cli` adapter，规划 `AGENTS.md`、`.codex/config.toml`、skills 与 MCP entries
+- [x] `03-03-PLAN.md` — 实现 `cursor` adapter，规划 `.cursor/rules/*.mdc`、root `AGENTS.md` 与 `.cursor/mcp.json`
+- [x] `03-04-PLAN.md` — 接入 `generate/report` CLI、格式化 support report、中文文档与回归测试
 
 ### Phase 4: 安装、同步与可恢复生命周期
 **Goal**: 用户可以把已规划好的工件安全写入目标工具环境，并在后续变更中完成同步、升级、修复、卸载和诊断。
@@ -106,6 +106,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
 | 2. 导入、规范化与冲突决策 | 7/7 | Complete | 2026-04-20 |
-| 3. Codex/Cursor 适配与工件规划 | 1/4 | In Progress | - |
+| 3. Codex/Cursor 适配与工件规划 | 4/4 | Complete | 2026-04-21 |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |

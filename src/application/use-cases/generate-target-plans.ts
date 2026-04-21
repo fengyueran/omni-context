@@ -72,7 +72,9 @@ function sortSupportExplanations(
       return targetComparison;
     }
 
-    const statusComparison = left.supportStatus.localeCompare(right.supportStatus);
+    const statusComparison = left.supportStatus.localeCompare(
+      right.supportStatus,
+    );
 
     if (statusComparison !== 0) {
       return statusComparison;
@@ -87,7 +89,13 @@ function sortSupportExplanations(
  */
 export function createTargetPlanningInputFromResolvedLockfile(
   lockfile: ResolvedLockfile,
-  targetFilter: TargetId[] = [...new Set(lockfile.resolvedGraph.flatMap((node) => node.targets.map((target) => target.target)))],
+  targetFilter: TargetId[] = [
+    ...new Set(
+      lockfile.resolvedGraph.flatMap((node) =>
+        node.targets.map((target) => target.target),
+      ),
+    ),
+  ],
 ): TargetPlanningInput {
   return {
     resolvedGraph: lockfile.resolvedGraph,

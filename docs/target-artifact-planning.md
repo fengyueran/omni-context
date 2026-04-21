@@ -66,3 +66,40 @@ Phase 3 的目标是生成 inspectable planning result，而不是把内容直�
 4. 为 Phase 4 的 `plan -> diff -> apply`、`dry-run`、`rollback`、`doctor` 提供稳定输入。
 
 因此，Phase 3 adapter 只能做 capability mapping 和 render planning，不能承担真实写盘职责。
+
+## Phase 3 CLI 命令
+
+Phase 3 把 planning result 暴露为两条真实 CLI surface：
+
+- `omni-context generate targets --input <report-file> [--decisions <decision-file>] [--target <codex-cli|cursor|all>] [--output <plan-file>]`
+- `omni-context report support --input <plan-file>`
+
+`generate targets` 消费的是 Phase 2 `ImportReport` JSON。若提供 `--decisions`，命令会先执行冲突决策解析，再进入 planning；若不提供，则直接基于 report 事实和当前默认配置生成目标规划结果。`--output` 存在时写出 planning report JSON，不提供时直接输出 JSON 到 stdout。
+
+`report support` 只消费 planning report JSON，不依赖真实宿主环境，也不会探测用户本机上的 `Codex CLI` 或 `Cursor` 配置。它的职责只是把 planning report 里的 support explanations 变成可读文本。
+
+## Phase 3 四种 supportStatus
+
+- `native`：artifact 已经是目标宿主可以直接消费的原生形态，Phase 3 保留 passthrough。
+- `translated`：artifact 能稳定映射到目标宿主，但需要转换到新的文件面或配置面。
+- `degraded`：artifact 只能保留部分语义，报告里必须明确说明损失点。
+- `unsupported`：当前阶段不存在可信映射，planning 仍会保留该项并说明原因。
+
+对应的落地方式由 `renderMode` 表达：
+
+- `native-passthrough`
+- `translated-file`
+- `aggregated-overlay`
+- `unrenderable`
+
+两者必须同时看。比如 Cursor 的 text-only skill 会是 `degraded + translated-file`，而没有可移植 surface 的 command / agent 会是 `unsupported + unrenderable`。
+
+## 为什么 Phase 3 停在 planning
+
+Phase 3 故意停在“生成可检查规划结果”，不直接写入真实环境，原因是：
+
+1. 先固定 `artifact x target` 的 support 解释、ownership 与 planned paths。
+2. 让 `generate/report` 命令能够在无副作用前提下验证 contract 和 adapter 行为。
+3. 为 Phase 4 的 `plan -> diff -> apply`、`dry-run`、`rollback`、`doctor` 提供稳定输入。
+
+因此，看到 `.codex/config.toml`、`.cursor/mcp.json`、`.cursor/rules/*.mdc` 这类 planned path，并不代表文件已经被写入；它只代表当前 canonical model 在 Phase 3 的确定性规划结果。

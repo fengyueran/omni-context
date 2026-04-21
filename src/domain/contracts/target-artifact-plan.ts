@@ -25,9 +25,12 @@ export const targetSupportReasonCodes = [
   "mcp-entry-rendered-into-shared-config",
   "project-trust-required",
   "cursor-root-agents-is-unscoped",
+  "cursor-rules-primary-surface",
   "skill-scripts-not-portable-to-cursor",
+  "mcp-entry-rendered-into-json",
   "aggregated-rule-overlay",
   "no-native-surface-for-command",
+  "no-portable-surface-for-agent",
   "unsupported-target-artifact",
 ] as const;
 

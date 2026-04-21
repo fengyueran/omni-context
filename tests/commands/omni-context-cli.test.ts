@@ -17,10 +17,14 @@ interface CompletedProcess {
 
 async function runCliProcess(argv: string[]): Promise<CompletedProcess> {
   return await new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [join(process.cwd(), "bin/omni-context.js"), ...argv], {
-      cwd: process.cwd(),
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    const child = spawn(
+      process.execPath,
+      [join(process.cwd(), "bin/omni-context.js"), ...argv],
+      {
+        cwd: process.cwd(),
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
     let stdout = "";
     let stderr = "";
 
@@ -45,9 +49,7 @@ describe("omni-context CLI router", () => {
   it("declares the omni-context bin metadata and launcher wiring", async () => {
     const packageJsonPath = join(process.cwd(), "package.json");
     const launcherPath = join(process.cwd(), "bin", "omni-context.js");
-    const packageJson = JSON.parse(
-      await readFile(packageJsonPath, "utf8"),
-    ) as {
+    const packageJson = JSON.parse(await readFile(packageJsonPath, "utf8")) as {
       bin?: Record<string, string>;
     };
     const launcherSource = await readFile(launcherPath, "utf8");
@@ -65,7 +67,14 @@ describe("omni-context CLI router", () => {
     const writes: string[] = [];
 
     const exitCode = await runOmniContextCli(
-      ["import", "local", "--path", "/tmp/local-source", "--output", "report.json"],
+      [
+        "import",
+        "local",
+        "--path",
+        "/tmp/local-source",
+        "--output",
+        "report.json",
+      ],
       {
         runImportLocalCommand: async (argv) => {
           calls.push(argv);
@@ -81,7 +90,9 @@ describe("omni-context CLI router", () => {
     );
 
     expect(exitCode).toBe(0);
-    expect(calls).toEqual([["--path", "/tmp/local-source", "--output", "report.json"]]);
+    expect(calls).toEqual([
+      ["--path", "/tmp/local-source", "--output", "report.json"],
+    ]);
     expect(writes).toEqual([]);
   });
 
@@ -127,6 +138,48 @@ describe("omni-context CLI router", () => {
     expect(calls).toEqual([["--input", "report.json"]]);
   });
 
+  it("routes generate targets to the Phase 3 planning handler and returns zero", async () => {
+    const calls: string[][] = [];
+
+    const exitCode = await runOmniContextCli(
+      ["generate", "targets", "--input", "report.json", "--target", "all"],
+      {
+        runGenerateTargetsCommand: async (argv) => {
+          calls.push(argv);
+          return {
+            output: "{}",
+            report: {} as never,
+            userDecisions: [],
+            planningReport: {} as never,
+          };
+        },
+      },
+    );
+
+    expect(exitCode).toBe(0);
+    expect(calls).toEqual([["--input", "report.json", "--target", "all"]]);
+  });
+
+  it("routes report support to the Phase 3 support handler and returns zero", async () => {
+    const calls: string[][] = [];
+
+    const exitCode = await runOmniContextCli(
+      ["report", "support", "--input", "plan.json"],
+      {
+        runReportSupportCommand: async (argv) => {
+          calls.push(argv);
+          return {
+            output: "report",
+            planningReport: {} as never,
+          };
+        },
+      },
+    );
+
+    expect(exitCode).toBe(0);
+    expect(calls).toEqual([["--input", "plan.json"]]);
+  });
+
   it("prints usage and returns one for missing or unknown command tuples", async () => {
     const writes: string[] = [];
 
@@ -146,9 +199,13 @@ describe("omni-context CLI router", () => {
     expect(writes[0]).toContain("import local");
     expect(writes[0]).toContain("import github");
     expect(writes[0]).toContain("resolve conflicts");
+    expect(writes[0]).toContain("generate targets");
+    expect(writes[0]).toContain("report support");
     expect(writes[1]).toContain("import local");
     expect(writes[1]).toContain("import github");
     expect(writes[1]).toContain("resolve conflicts");
+    expect(writes[1]).toContain("generate targets");
+    expect(writes[1]).toContain("report support");
   });
 
   it("runs node ./bin/omni-context.js import local against the real fixture", async () => {
@@ -175,5 +232,7 @@ describe("omni-context CLI router", () => {
     expect(result.stdout).toContain("import local");
     expect(result.stdout).toContain("import github");
     expect(result.stdout).toContain("resolve conflicts");
+    expect(result.stdout).toContain("generate targets");
+    expect(result.stdout).toContain("report support");
   });
 });

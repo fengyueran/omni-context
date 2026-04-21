@@ -66,6 +66,8 @@ export function validateTargetArtifactPlan(input: unknown): ValidationResult {
 
   return {
     valid,
-    errors: valid ? [] : toErrorMessages(validateTargetArtifactPlanSchema.errors),
+    errors: valid
+      ? []
+      : toErrorMessages(validateTargetArtifactPlanSchema.errors),
   };
 }

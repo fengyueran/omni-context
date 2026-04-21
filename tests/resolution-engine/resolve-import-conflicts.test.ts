@@ -1,10 +1,10 @@
-import type { ArtifactNode } from "../../src/domain/contracts/artifact-node.js";
-import type { CapabilityPackage } from "../../src/domain/contracts/capability-package.js";
-import type { ImportReport } from "../../src/domain/contracts/import-report.js";
 import {
   detectAndRecommendImportConflicts,
   resolveImportConflicts,
 } from "../../src/application/use-cases/resolve-import-conflicts.js";
+import type { ArtifactNode } from "../../src/domain/contracts/artifact-node.js";
+import type { CapabilityPackage } from "../../src/domain/contracts/capability-package.js";
+import type { ImportReport } from "../../src/domain/contracts/import-report.js";
 
 function createArtifact(input: {
   id: string;
@@ -239,10 +239,9 @@ describe("detectAndRecommendImportConflicts", () => {
     const conflict = result.conflicts.find((item) => item.type === "version");
 
     expect(conflict?.recommendedAction).toBe("skip");
-    expect(conflict?.candidates.map((candidate) => candidate.versionRange)).toEqual([
-      "^5.0.0",
-      "<4.9.0",
-    ]);
+    expect(
+      conflict?.candidates.map((candidate) => candidate.versionRange),
+    ).toEqual(["^5.0.0", "<4.9.0"]);
   });
 
   it("detects target-support conflicts when unsupported candidates compete with stronger support", async () => {
@@ -283,10 +282,9 @@ describe("detectAndRecommendImportConflicts", () => {
     );
 
     expect(conflict?.recommendedAction).toBe("override");
-    expect(conflict?.candidates.map((candidate) => candidate.supportStatus)).toEqual([
-      "unsupported",
-      "native",
-    ]);
+    expect(
+      conflict?.candidates.map((candidate) => candidate.supportStatus),
+    ).toEqual(["unsupported", "native"]);
   });
 });
 

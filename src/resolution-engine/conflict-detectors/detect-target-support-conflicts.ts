@@ -1,4 +1,7 @@
-import type { ArtifactNode, TargetId } from "../../domain/contracts/artifact-node.js";
+import type {
+  ArtifactNode,
+  TargetId,
+} from "../../domain/contracts/artifact-node.js";
 import type {
   ImportConflict,
   ImportConflictCandidate,
@@ -43,7 +46,9 @@ function hasLowerSupportCompetition(
   const lowestScore = Math.min(...scores);
   const highestScore = Math.max(...scores);
 
-  return lowestScore < supportStatusScore.translated && highestScore > lowestScore;
+  return (
+    lowestScore < supportStatusScore.translated && highestScore > lowestScore
+  );
 }
 
 function getRecommendedSource(candidates: ImportConflictCandidate[]): string {

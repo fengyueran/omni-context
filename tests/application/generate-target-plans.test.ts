@@ -1,3 +1,7 @@
+import {
+  createTargetPlanningInputFromResolvedLockfile,
+  generateTargetPlans,
+} from "../../src/application/use-cases/generate-target-plans.js";
 import type {
   ArtifactNode,
   EffectiveConfigView,
@@ -7,10 +11,6 @@ import type {
   TargetPlanningInput,
   TargetSupportExplanation,
 } from "../../src/domain/contracts/index.js";
-import {
-  createTargetPlanningInputFromResolvedLockfile,
-  generateTargetPlans,
-} from "../../src/application/use-cases/generate-target-plans.js";
 
 const resolvedGraph: ArtifactNode[] = [
   {
