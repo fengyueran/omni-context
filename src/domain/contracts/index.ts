@@ -39,5 +39,19 @@ export type {
 } from "./resolution-decision.js";
 export type { OwnershipClaim, ResolvedLockfile } from "./resolved-lockfile.js";
 export { serializeResolvedLockfile } from "./resolved-lockfile.js";
+export type { TargetPlanningInput } from "./target-planning-input.js";
+export {
+  targetPlanningSchemaVersion,
+  targetRenderModes,
+  targetSupportReasonCodes,
+} from "./target-artifact-plan.js";
+export type {
+  TargetArtifactPlan,
+  TargetPlanningReport,
+  TargetRenderMode,
+  TargetSupportExplanation,
+  TargetSupportReasonCode,
+} from "./target-artifact-plan.js";
 export { validateImportReport } from "./validators/validate-import-report.js";
 export { validateInteractiveResolutionDecision } from "./validators/validate-interactive-resolution-decision.js";
+export { validateTargetArtifactPlan } from "./validators/validate-target-artifact-plan.js";
