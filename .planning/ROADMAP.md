@@ -88,7 +88,7 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] `04-01-PLAN.md` — 固定 lifecycle state / transaction / diff preview contracts、validator 与中文设计文档
+- [x] `04-01-PLAN.md` — 固定 lifecycle state / transaction / diff preview contracts、validator 与中文设计文档
 - [ ] `04-02-PLAN.md` — 实现 install 与 installed-status vertical slice，接入 state-store、dry-run preview 与 ownership-scoped apply
 - [ ] `04-03-PLAN.md` — 实现 sync / update vertical slice，复用 planning handoff、managed state rebuild 与 deterministic diff/apply pipeline
 - [ ] `04-04-PLAN.md` — 实现 rollback / repair / uninstall vertical slice，锚定成功事务快照并严格遵守 ownership / deleteOnUninstall 约束
@@ -114,5 +114,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
 | 2. 导入、规范化与冲突决策 | 7/7 | Complete | 2026-04-20 |
 | 3. Codex/Cursor 适配与工件规划 | 4/4 | Complete | 2026-04-21 |
-| 4. 安装、同步与可恢复生命周期 | 0/5 | Planned | - |
+| 4. 安装、同步与可恢复生命周期 | 1/5 | In Progress | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planned
-stopped_at: Phase 04 planned
-last_updated: "2026-04-21T05:35:51Z"
-last_activity: 2026-04-21 -- Phase 04 planned
+status: executing
+stopped_at: Phase 04 04-01 complete
+last_updated: "2026-04-21T06:12:29.084Z"
+last_activity: 2026-04-21 -- Phase 04 execution started
 progress:
   total_phases: 5
   completed_phases: 3
   total_plans: 19
-  completed_plans: 14
-  percent: 74
+  completed_plans: 15
+  percent: 79
 ---
 
 # Project State
@@ -25,18 +25,18 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 ## Current Position
 
-Phase: 04 (lifecycle) — PLANNED
-Plan: 0 of 5
-Status: Phase 04 planned; next step is Phase 4 execution
-Last activity: 2026-04-21 -- Phase 04 planned
+Phase: 04 (lifecycle) — EXECUTING
+Plan: 1 of 5
+Status: Executing Phase 04
+Last activity: 2026-04-21 -- Phase 04 execution started
 
-Progress: [███████░░░] 74%
+Progress: [████████░░] 79%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 5.4 min
 - Total execution time: 1.3 hours
 
@@ -47,11 +47,11 @@ Progress: [███████░░░] 74%
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
 | 02. 导入、规范化与冲突决策 | 7/7 | 47 min | 6.7 min |
 | 03. Codex/Cursor 适配与工件规划 | 4/4 | 18 min | 4.5 min |
-| 04. 安装、同步与可恢复生命周期 | 0/5 | - | - |
+| 04. 安装、同步与可恢复生命周期 | 1/5 | 12 min | 12.0 min |
 
 **Recent Trend:**
 
-- Last 5 plans: 03-04, 03-03, 03-02, 03-01, 02-07
+- Last 5 plans: 04-01, 03-04, 03-03, 03-02, 03-01
 - Trend: Up
 
 | Phase 01 P01 | 3min | 3 tasks | 11 files |
@@ -68,6 +68,7 @@ Progress: [███████░░░] 74%
 | Phase 03-codex-cursor P02 | 6min | 2 tasks | 6 files |
 | Phase 03-codex-cursor P03 | 5min | 2 tasks | 6 files |
 | Phase 03-codex-cursor P04 | 7min | 2 tasks | 9 files |
+| Phase 04 lifecycle P01 | 12min | 2 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -109,6 +110,7 @@ Recent decisions affecting current work:
 - [Phase 04-lifecycle]: install/sync/update/repair/uninstall/doctor 共用中央 state-store 与 transaction log，已安装状态不靠宿主文件临时扫描。
 - [Phase 04-lifecycle]: rollback 以成功事务快照为锚点，repair 只处理受管 ownership 路径，doctor 默认只读并输出 trust/drift/ownership explain。
 - [Phase 04-lifecycle]: Phase 4 计划被拆为 5 个 plans，顺序为 foundation → install/status → sync/update → rollback/repair/uninstall → doctor/router/docs。
+- [Phase 04-lifecycle]: `ManagedInstallationState` 与 `LifecycleTransaction` 被固定为 Phase 4 lifecycle 的共享 foundation，preview builder 统一按 `target -> outputPath -> artifactId` 输出。
 
 ### Pending Todos
 
@@ -120,6 +122,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-21T05:35:51Z
-Stopped at: Phase 04 planned
-Resume file: .planning/phases/04-lifecycle/04-01-PLAN.md
+Last session: 2026-04-21T06:12:29.081Z
+Stopped at: Phase 04 04-01 complete
+Resume file: .planning/phases/04-lifecycle/04-02-PLAN.md
