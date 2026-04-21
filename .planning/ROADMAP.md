@@ -67,7 +67,13 @@ Plans:
   3. 用户可以在无法完整抽象的场景下保留目标工具原生配置或原生工件透传。
   4. 用户可以查看某个模块在目标工具上的支持级别为 `native`、`translated`、`degraded` 或 `unsupported`。
   5. 用户可以查看某个模块实际拥有或声明管理的目标文件路径与工件类型。
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [x] `03-01-PLAN.md` — 固定 target-planning contracts、validator、共享 use case skeleton 与中文设计文档
+- [ ] `03-02-PLAN.md` — 实现 `codex-cli` adapter，规划 `AGENTS.md`、`.codex/config.toml`、skills 与 MCP entries
+- [ ] `03-03-PLAN.md` — 实现 `cursor` adapter，规划 `.cursor/rules/*.mdc`、root `AGENTS.md` 与 `.cursor/mcp.json`
+- [ ] `03-04-PLAN.md` — 接入 `generate/report` CLI、格式化 support report、中文文档与回归测试
 
 ### Phase 4: 安装、同步与可恢复生命周期
 **Goal**: 用户可以把已规划好的工件安全写入目标工具环境，并在后续变更中完成同步、升级、修复、卸载和诊断。
@@ -100,6 +106,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
 | 2. 导入、规范化与冲突决策 | 7/7 | Complete | 2026-04-20 |
-| 3. Codex/Cursor 适配与工件规划 | 0/TBD | Not started | - |
+| 3. Codex/Cursor 适配与工件规划 | 1/4 | In Progress | - |
 | 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 3 context gathered
-last_updated: "2026-04-21T02:38:44.164Z"
-last_activity: 2026-04-20
+status: executing
+stopped_at: Phase 03-01 complete
+last_updated: "2026-04-21T03:10:29Z"
+last_activity: 2026-04-21 -- Phase 03-01 completed
 progress:
   total_phases: 5
   completed_phases: 2
-  total_plans: 10
-  completed_plans: 10
-  percent: 100
+  total_plans: 14
+  completed_plans: 11
+  percent: 79
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** 让一套可复用的 AI 工程能力能够在多个 AI 编码工具之间被统一安装、统一管理、统一更新，并在冲突出现时可控地解决。
-**Current focus:** Phase 03 — codex-cursor-adaptation-and-artifact-planning
+**Current focus:** Phase 03 — codex-cursor
 
 ## Current Position
 
-Phase: 03 (codex-cursor-adaptation-and-artifact-planning) — READY TO PLAN
-Plan: 0 of TBD
-Status: Phase 02 complete; awaiting Phase 03 planning
-Last activity: 2026-04-20
+Phase: 03 (codex-cursor) — EXECUTING
+Plan: 1 of 4
+Status: Phase 03-01 complete; Wave 2 pending
+Last activity: 2026-04-21 -- Phase 03-01 completed
 
-Progress: [██████████] 100%
+Progress: [████████░░] 79%
 
 ## Performance Metrics
 
@@ -95,6 +95,7 @@ Recent decisions affecting current work:
 - [Phase 02 gap closure]: 02-07 将用薄顶层 router + npm bin 暴露现有 handlers，不在本阶段把 command files 重写为 oclif class tree。
 - [Phase 02-import-normalization-and-conflict-resolution]: 02-07 继续沿用现有 handler 合同，只补一层薄 router，不在 Phase 2 内重写成 oclif class tree。
 - [Phase 02-import-normalization-and-conflict-resolution]: 真实 bin 通过临时编译 TypeScript 到 node_modules/.cache 运行，避免为本阶段额外引入构建发布链路。
+- [Phase 03-codex-cursor]: target planning layer 现在固定为 `TargetPlanningInput -> TargetPlanningReport`，supportStatus 与 renderMode 分离建模。
 
 ### Pending Todos
 
@@ -108,5 +109,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-21T02:38:44.162Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-codex-cursor/03-CONTEXT.md
+Stopped at: Phase 03-01 complete
+Resume file: .planning/phases/03-codex-cursor/03-01-PLAN.md
