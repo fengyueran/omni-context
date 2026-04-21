@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Phase 04 context gathered
+status: planned
+stopped_at: Phase 04 planned
 last_updated: "2026-04-21T05:35:51Z"
-last_activity: 2026-04-21 -- Phase 04 context gathered
+last_activity: 2026-04-21 -- Phase 04 planned
 progress:
   total_phases: 5
   completed_phases: 3
-  total_plans: 14
+  total_plans: 19
   completed_plans: 14
-  percent: 100
+  percent: 74
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-14)
 
 ## Current Position
 
-Phase: 04 (lifecycle) — READY TO PLAN
-Plan: 0 of TBD
-Status: Phase 04 context gathered; next step is Phase 4 planning
-Last activity: 2026-04-21 -- Phase 04 context gathered
+Phase: 04 (lifecycle) — PLANNED
+Plan: 0 of 5
+Status: Phase 04 planned; next step is Phase 4 execution
+Last activity: 2026-04-21 -- Phase 04 planned
 
-Progress: [██████████] 100%
+Progress: [███████░░░] 74%
 
 ## Performance Metrics
 
@@ -47,6 +47,7 @@ Progress: [██████████] 100%
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
 | 02. 导入、规范化与冲突决策 | 7/7 | 47 min | 6.7 min |
 | 03. Codex/Cursor 适配与工件规划 | 4/4 | 18 min | 4.5 min |
+| 04. 安装、同步与可恢复生命周期 | 0/5 | - | - |
 
 **Recent Trend:**
 
@@ -107,6 +108,7 @@ Recent decisions affecting current work:
 - [Phase 04-lifecycle]: lifecycle 命令必须统一遵循 `plan -> diff -> apply`，默认先给 dry-run / diff preview，再进入真实写入。
 - [Phase 04-lifecycle]: install/sync/update/repair/uninstall/doctor 共用中央 state-store 与 transaction log，已安装状态不靠宿主文件临时扫描。
 - [Phase 04-lifecycle]: rollback 以成功事务快照为锚点，repair 只处理受管 ownership 路径，doctor 默认只读并输出 trust/drift/ownership explain。
+- [Phase 04-lifecycle]: Phase 4 计划被拆为 5 个 plans，顺序为 foundation → install/status → sync/update → rollback/repair/uninstall → doctor/router/docs。
 
 ### Pending Todos
 
@@ -119,5 +121,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-21T05:35:51Z
-Stopped at: Phase 04 context gathered
-Resume file: .planning/phases/04-lifecycle/04-CONTEXT.md
+Stopped at: Phase 04 planned
+Resume file: .planning/phases/04-lifecycle/04-01-PLAN.md

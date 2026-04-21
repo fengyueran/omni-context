@@ -85,7 +85,14 @@ Plans:
   3. 用户可以在模块或配置变化后执行同步和更新命令，并让目标工具工件保持最新状态。
   4. 用户可以在安装或同步失败后回滚到上一次成功快照，并通过 repair 命令修复漂移、缺失文件或部分损坏配置。
   5. 用户可以执行 uninstall 和 doctor 命令，分别移除系统托管工件并检查环境、依赖、目标文件和安装状态是否健康。
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] `04-01-PLAN.md` — 固定 lifecycle state / transaction / diff preview contracts、validator 与中文设计文档
+- [ ] `04-02-PLAN.md` — 实现 install 与 installed-status vertical slice，接入 state-store、dry-run preview 与 ownership-scoped apply
+- [ ] `04-03-PLAN.md` — 实现 sync / update vertical slice，复用 planning handoff、managed state rebuild 与 deterministic diff/apply pipeline
+- [ ] `04-04-PLAN.md` — 实现 rollback / repair / uninstall vertical slice，锚定成功事务快照并严格遵守 ownership / deleteOnUninstall 约束
+- [ ] `04-05-PLAN.md` — 实现 doctor / lifecycle router / 中文文档与集成验证，输出 drift、trust、dependency 与 support diagnostics
 
 ### Phase 5: MCP 安全合并与 Claude 扩展缝
 **Goal**: 用户可以安全管理受管 MCP 配置，同时在不扩大 `v1` 宿主范围的前提下保留未来接入 `Claude Code` 的稳定扩展缝。
@@ -107,5 +114,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. 统一模块契约与作用域基线 | 3/3 | Complete   | 2026-04-16 |
 | 2. 导入、规范化与冲突决策 | 7/7 | Complete | 2026-04-20 |
 | 3. Codex/Cursor 适配与工件规划 | 4/4 | Complete | 2026-04-21 |
-| 4. 安装、同步与可恢复生命周期 | 0/TBD | Not started | - |
+| 4. 安装、同步与可恢复生命周期 | 0/5 | Planned | - |
 | 5. MCP 安全合并与 Claude 扩展缝 | 0/TBD | Not started | - |

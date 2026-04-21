@@ -30,7 +30,7 @@
 - **D-08:** `doctor` 默认只读，输出环境依赖、trust gate、路径缺失、ownership 冲突、drift 与 unsupported/degraded explain，并给出可执行的 remediation 建议。
 
 ### 命令面与作用域呈现
-- **D-09:** Phase 4 的 CLI surface 应显式引入 `install`、`sync`、`update`、`repair`、`uninstall`、`doctor` 与已安装状态查看命令，而不是继续把 lifecycle 语义混入 `generate/report`。
+- **D-09:** Phase 4 的 CLI surface 应显式引入 `install`、`sync`、`update`、`rollback`、`repair`、`uninstall`、`doctor` 与已安装状态查看命令，而不是继续把 lifecycle 语义混入 `generate/report`。
 - **D-10:** 每条 lifecycle 命令在执行前都必须明确展示作用域（`global` / `project`）、目标宿主（`codex-cli` / `cursor`）和将触达的路径集合，避免 home scope 与 repo scope 被隐式混淆。
 
 ### the agent's Discretion
@@ -50,7 +50,7 @@
 - `.planning/PROJECT.md` — 产品定位、`v1` 范围、中央解析层约束与“不允许黑盒写入”的总体原则
 - `.planning/REQUIREMENTS.md` — Phase 4 对应需求 `MODL-02`、`SYNC-01` 到 `SYNC-08` 的正式定义
 - `.planning/ROADMAP.md` — Phase 4 的目标、成功标准与和 Phase 5 的边界
-- `.planning/STATE.md` — 当前项目状态与“Phase 4 context gathered / next step is planning”的会话上下文
+- `.planning/STATE.md` — 当前项目状态、Phase 4 已完成 planning handoff，以及下一步执行入口
 
 ### 前序阶段决策与交付
 - `.planning/phases/01-capability-model-and-scope-baseline/01-CONTEXT.md` — strict lockfile、ownership 语义、scope precedence 与 support status 的已锁定基线

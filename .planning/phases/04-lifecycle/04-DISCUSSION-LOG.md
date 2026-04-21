@@ -52,7 +52,7 @@
 
 | Option | Description | Selected |
 |--------|-------------|----------|
-| 显式 lifecycle verbs，并在执行前展示 scope / target / paths | `install`、`sync`、`update`、`repair`、`uninstall`、`doctor` 各自职责清晰，且不会把 home/project 作用域藏起来 | ✓ |
+| 显式 lifecycle verbs，并在执行前展示 scope / target / paths | `install`、`sync`、`update`、`rollback`、`repair`、`uninstall`、`doctor` 各自职责清晰，且不会把 home/project 作用域藏起来 | ✓ |
 | 继续复用 `generate/report`，通过 flag 混入 apply 行为 | 表面上少命令，但 planning 与 lifecycle 边界会重新混淆 | |
 | 默认自动同步所有 scope 和 target，不额外展示路径 | 交互最少，但对真实环境改动过于隐式，不符合用户信任要求 | |
 
@@ -71,4 +71,3 @@
 
 - MCP 安全 merge、凭据保留与 secret overlay 收紧 —— Phase 5
 - `Claude Code` 正式 lifecycle 支持 —— Phase 5
-
