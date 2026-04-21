@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Phase 04 04-01 complete
-last_updated: "2026-04-21T06:12:29.084Z"
-last_activity: 2026-04-21 -- Phase 04 execution started
+status: ready_to_discuss
+stopped_at: Phase 04 complete
+last_updated: "2026-04-21T07:35:00.000Z"
+last_activity: 2026-04-21 -- Phase 04 completed
 progress:
   total_phases: 5
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 19
-  completed_plans: 15
-  percent: 79
+  completed_plans: 19
+  percent: 100
 ---
 
 # Project State
@@ -21,24 +21,24 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** 让一套可复用的 AI 工程能力能够在多个 AI 编码工具之间被统一安装、统一管理、统一更新，并在冲突出现时可控地解决。
-**Current focus:** Phase 04 — lifecycle
+**Current focus:** Phase 05 — MCP safety + Claude seam
 
 ## Current Position
 
-Phase: 04 (lifecycle) — EXECUTING
-Plan: 1 of 5
-Status: Executing Phase 04
-Last activity: 2026-04-21 -- Phase 04 execution started
+Phase: 05 (mcp-safety-and-claude-extension-seam) — READY TO DISCUSS
+Plan: 0 of TBD
+Status: Phase 04 complete; next step is Phase 05 discussion
+Last activity: 2026-04-21 -- Phase 04 completed
 
-Progress: [████████░░] 79%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 15
-- Average duration: 5.4 min
-- Total execution time: 1.3 hours
+- Total plans completed: 19
+- Average duration: 5.8 min
+- Total execution time: 1.9 hours
 
 **By Phase:**
 
@@ -47,11 +47,11 @@ Progress: [████████░░] 79%
 | 01. 统一模块契约与作用域基线 | 3 | 10 min | 3.3 min |
 | 02. 导入、规范化与冲突决策 | 7/7 | 47 min | 6.7 min |
 | 03. Codex/Cursor 适配与工件规划 | 4/4 | 18 min | 4.5 min |
-| 04. 安装、同步与可恢复生命周期 | 1/5 | 12 min | 12.0 min |
+| 04. 安装、同步与可恢复生命周期 | 5/5 | 59 min | 11.8 min |
 
 **Recent Trend:**
 
-- Last 5 plans: 04-01, 03-04, 03-03, 03-02, 03-01
+- Last 5 plans: 04-05, 04-04, 04-03, 04-02, 04-01
 - Trend: Up
 
 | Phase 01 P01 | 3min | 3 tasks | 11 files |
@@ -69,6 +69,10 @@ Progress: [████████░░] 79%
 | Phase 03-codex-cursor P03 | 5min | 2 tasks | 6 files |
 | Phase 03-codex-cursor P04 | 7min | 2 tasks | 9 files |
 | Phase 04 lifecycle P01 | 12min | 2 tasks | 12 files |
+| Phase 04 lifecycle P02 | 11min | 2 tasks | 14 files |
+| Phase 04 lifecycle P03 | 10min | 2 tasks | 11 files |
+| Phase 04 lifecycle P04 | 12min | 2 tasks | 10 files |
+| Phase 04 lifecycle P05 | 14min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -111,6 +115,8 @@ Recent decisions affecting current work:
 - [Phase 04-lifecycle]: rollback 以成功事务快照为锚点，repair 只处理受管 ownership 路径，doctor 默认只读并输出 trust/drift/ownership explain。
 - [Phase 04-lifecycle]: Phase 4 计划被拆为 5 个 plans，顺序为 foundation → install/status → sync/update → rollback/repair/uninstall → doctor/router/docs。
 - [Phase 04-lifecycle]: `ManagedInstallationState` 与 `LifecycleTransaction` 被固定为 Phase 4 lifecycle 的共享 foundation，preview builder 统一按 `target -> outputPath -> artifactId` 输出。
+- [Phase 04-lifecycle]: state-store 现在统一使用 SQLite + lifecycle session 保存 current/previous planning 和 state，为 rollback 与 rebuild 提供单一持久化入口。
+- [Phase 04-lifecycle]: lifecycle CLI surface 已完整暴露为 install, list installed, sync, update, rollback, repair, uninstall, doctor，并统一保持 preview-first。
 
 ### Pending Todos
 
@@ -122,6 +128,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-21T06:12:29.081Z
-Stopped at: Phase 04 04-01 complete
-Resume file: .planning/phases/04-lifecycle/04-02-PLAN.md
+Last session: 2026-04-21T07:35:00.000Z
+Stopped at: Phase 04 complete
+Resume file: .planning/ROADMAP.md

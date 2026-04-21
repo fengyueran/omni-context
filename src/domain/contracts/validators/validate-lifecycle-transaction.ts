@@ -60,9 +60,7 @@ function toErrorMessages(errors: ErrorObject[] | null | undefined): string[] {
 /**
  * Validate lifecycle preview/apply transactions before commands persist or replay them.
  */
-export function validateLifecycleTransaction(
-  input: unknown,
-): ValidationResult {
+export function validateLifecycleTransaction(input: unknown): ValidationResult {
   const valid = validateLifecycleTransactionSchema(input);
 
   return {

@@ -74,6 +74,72 @@ Phase 4 新增两类核心 contract：
 - `doctor`
   默认只读，输出环境依赖、trust gate、ownership 冲突、drift、unsupported / degraded explain。
 
+## Phase 4 CLI 命令面
+
+Phase 4 对外暴露的 lifecycle surface 现在固定为：
+
+- `omni-context install --plan <plan-file> [--scope <global|project>] [--target <codex-cli|cursor|all>] [--apply]`
+- `omni-context list installed [--scope <global|project|all>] [--target <codex-cli|cursor|all>] [--json]`
+- `omni-context sync [--scope <global|project|all>] [--target <codex-cli|cursor|all>] [--apply]`
+- `omni-context update [--scope <global|project|all>] [--target <codex-cli|cursor|all>] [--apply]`
+- `omni-context rollback [--scope <global|project|all>] [--target <codex-cli|cursor|all>] [--apply]`
+- `omni-context repair [--scope <global|project|all>] [--target <codex-cli|cursor|all>] [--apply]`
+- `omni-context uninstall [--scope <global|project|all>] [--target <codex-cli|cursor|all>] [--apply]`
+- `omni-context doctor [--scope <global|project|all>] [--target <codex-cli|cursor|all>] [--json]`
+
+其中有几个行为边界必须保持稳定：
+
+- `install`、`sync`、`update`、`rollback`、`repair`、`uninstall` 都默认 preview-first，只有显式 `--apply` 才会真正改写文件。
+- `list installed` 只读中央 state-store，不扫描宿主文件猜测状态。
+- `doctor` 也默认只读，并且文本输出与 `--json` 输出共享同一套诊断语义。
+
+## 命令边界说明
+
+### `install`
+
+- 输入是已经生成好的 `TargetPlanningReport`
+- 默认输出 deterministic preview
+- `--apply` 后才会写入目标路径、记录 transaction、持久化 managed state
+
+### `list installed`
+
+- 输出模块 id、来源、version digest、scope、target 与 install status
+- 数据来源永远是受管 state-store，而不是宿主路径扫描
+
+### `sync`
+
+- 复用受管 session / state 里的 desired planning metadata
+- 重新对当前文件系统现实生成 drift-aware preview
+- 只修复受管路径，不绕过 ownership 约束
+
+### `update`
+
+- 先刷新来源，再重新生成 desired planning
+- 之后才进入 preview / apply
+- update diagnostics 必须明确说明“这是刷新来源后的新 desired state”，而不是简单重放旧 transaction
+
+### `rollback`
+
+- 只锚定到最后一次成功 transaction
+- 依赖 backup pointer 恢复已触达路径
+- 没有 backup 的新建文件会被删除，但不会跨 scope 恢复无关路径
+
+### `repair`
+
+- 聚焦 managed drift 与 missing paths
+- `user-owned-overlay` 只输出 explain，不静默覆盖用户内容
+
+### `uninstall`
+
+- 只删除 `deleteOnUninstall` 为真或 ownership 明确允许删除的输出
+- `AGENTS.md` 这类 overlay surface 不做整文件误删
+
+### `doctor`
+
+- 输出五类诊断：environment、trust、drift、ownership、support
+- `project-trust-required`、unsupported、degraded 和 overlay explain 都沿用 Phase 3/4 的 shared reason 语义
+- 诊断是 explain-first，而不是只有一个 pass/fail 布尔值
+
 ## 阶段边界
 
 Phase 4 解决的是“如何安全执行 lifecycle”。

@@ -1,4 +1,3 @@
-import type { ScopeName } from "../../domain/contracts/scope-model.js";
 import type {
   LifecycleDiagnostic,
   LifecycleTransaction,
@@ -8,6 +7,7 @@ import type {
   TargetArtifactPlan,
   TargetPlanningReport,
 } from "../../domain/contracts/index.js";
+import type { ScopeName } from "../../domain/contracts/scope-model.js";
 
 export interface BuildTransactionPreviewInput {
   report: TargetPlanningReport;
@@ -17,9 +17,7 @@ export interface BuildTransactionPreviewInput {
   state?: ManagedInstallationState | null;
 }
 
-function sortRows(
-  rows: LifecycleTransactionRow[],
-): LifecycleTransactionRow[] {
+function sortRows(rows: LifecycleTransactionRow[]): LifecycleTransactionRow[] {
   return [...rows].sort((left, right) => {
     const targetComparison = left.target.localeCompare(right.target);
 
@@ -40,8 +38,9 @@ function sortRows(
 function createManagedArtifactKey(input: {
   target: string;
   outputPath: string;
+  artifactId: string;
 }): string {
-  return `${input.target}::${input.outputPath}`;
+  return `${input.target}::${input.outputPath}::${input.artifactId}`;
 }
 
 function createRowFromPlan(
@@ -103,16 +102,15 @@ function didPlanChange(
     plan.deleteOnUninstall !== previousArtifact.deleteOnUninstall ||
     plan.reasonCode !== previousArtifact.reasonCode ||
     plan.selectedSource !== previousArtifact.selectedSource ||
-    plan.inputArtifacts.join("::") !== previousArtifact.inputArtifacts.join("::")
+    plan.inputArtifacts.join("::") !==
+      previousArtifact.inputArtifacts.join("::")
   );
 }
 
 function dedupePaths(rows: LifecycleTransactionRow[]): string[] {
   return [
     ...new Set(
-      rows
-        .filter((row) => row.action !== "keep")
-        .map((row) => row.outputPath),
+      rows.filter((row) => row.action !== "keep").map((row) => row.outputPath),
     ),
   ];
 }
@@ -136,6 +134,7 @@ export function buildTransactionPreview({
       createManagedArtifactKey({
         target: artifact.target,
         outputPath: artifact.outputPath,
+        artifactId: artifact.artifactId,
       }),
       artifact,
     );
@@ -145,6 +144,7 @@ export function buildTransactionPreview({
     const artifactKey = createManagedArtifactKey({
       target: plan.target,
       outputPath: plan.outputPath,
+      artifactId: plan.artifactId,
     });
     const previousArtifact = previousArtifacts.get(artifactKey);
 

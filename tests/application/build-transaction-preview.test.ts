@@ -182,7 +182,9 @@ describe("buildTransactionPreview", () => {
     });
 
     expect(
-      preview.rows.filter((row) => row.action === "delete").map((row) => row.outputPath),
+      preview.rows
+        .filter((row) => row.action === "delete")
+        .map((row) => row.outputPath),
     ).toEqual([".cursor/rules/legacy.mdc"]);
     expect(preview.diagnostics).toEqual(
       expect.arrayContaining([

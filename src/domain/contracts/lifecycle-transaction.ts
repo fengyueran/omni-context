@@ -1,6 +1,6 @@
 import type { TargetId } from "./artifact-node.js";
-import type { ScopeName } from "./scope-model.js";
 import type { OwnershipClaim } from "./resolved-lockfile.js";
+import type { ScopeName } from "./scope-model.js";
 import type { TargetSupportReasonCode } from "./target-artifact-plan.js";
 
 /**

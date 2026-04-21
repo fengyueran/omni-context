@@ -55,7 +55,9 @@ describe("managed installation state", () => {
       "codex-cli",
       "cursor",
     ]);
-    expect(managedInstallationStateFixture.manifestDigest).toContain("manifest");
+    expect(managedInstallationStateFixture.manifestDigest).toContain(
+      "manifest",
+    );
     expect(managedInstallationStateFixture.sourceDigest).toContain("source");
     expect(managedInstallationStateFixture.appliedPlanningDigest).toContain(
       "planning",

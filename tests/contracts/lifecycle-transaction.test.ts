@@ -68,9 +68,9 @@ describe("lifecycle transaction", () => {
       "keep",
     ]);
     expect(lifecycleTransactionStatuses).toContain("preview");
-    expect(lifecycleTransactionFixture.backupPointers[0]?.snapshotPath).toContain(
-      "backups",
-    );
+    expect(
+      lifecycleTransactionFixture.backupPointers[0]?.snapshotPath,
+    ).toContain("backups");
   });
 
   it("validates a lifecycle transaction fixture", () => {
