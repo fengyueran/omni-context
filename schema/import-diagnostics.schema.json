@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/import-diagnostics.schema.json",
+  "title": "ImportDiagnostics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "recognition", "schema", "conflicts"],
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/sourceDiagnostics"
+    },
+    "recognition": {
+      "$ref": "#/$defs/recognitionDiagnostics"
+    },
+    "schema": {
+      "$ref": "#/$defs/schemaDiagnostics"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/conflictDiagnostics"
+    }
+  },
+  "$defs": {
+    "targetId": {
+      "type": "string",
+      "enum": ["codex-cli", "cursor", "claude-code"]
+    },
+    "sourceDiagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot",
+        "totalEntries",
+        "fileEntries",
+        "directoryEntries",
+        "textEntries",
+        "binaryEntries"
+      ],
+      "properties": {
+        "snapshot": {
+          "$ref": "https://omni-context.dev/schema/source-snapshot.schema.json"
+        },
+        "totalEntries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fileEntries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "directoryEntries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "textEntries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "binaryEntries": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "recognitionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "kind", "status"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["file", "dir"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["mapped", "partial", "unmapped", "skipped"]
+        },
+        "artifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactKind": {
+          "type": "string",
+          "enum": [
+            "skill",
+            "agent",
+            "rule",
+            "instruction",
+            "mcp-server",
+            "command",
+            "template",
+            "doc"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/targetId"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "recognitionBucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "items"],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recognitionItem"
+          }
+        }
+      }
+    },
+    "recognitionDiagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mapped", "partial", "unmapped", "skipped"],
+      "properties": {
+        "mapped": {
+          "$ref": "#/$defs/recognitionBucket"
+        },
+        "partial": {
+          "$ref": "#/$defs/recognitionBucket"
+        },
+        "unmapped": {
+          "$ref": "#/$defs/recognitionBucket"
+        },
+        "skipped": {
+          "$ref": "#/$defs/recognitionBucket"
+        }
+      }
+    },
+    "schemaError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instancePath", "schemaPath", "message"],
+      "properties": {
+        "packageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instancePath": {
+          "type": "string"
+        },
+        "schemaPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "schemaDiagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valid", "checkedPackages", "errors"],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "checkedPackages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schemaError"
+          }
+        }
+      }
+    },
+    "conflictDiagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "items"],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "https://omni-context.dev/schema/import-conflict.schema.json"
+          }
+        }
+      }
+    }
+  }
+}

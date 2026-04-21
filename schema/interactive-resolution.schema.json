@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni-context.dev/schema/interactive-resolution.schema.json",
+  "title": "InteractiveResolutionDecision",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conflictKey", "action", "artifactId", "source"],
+      "properties": {
+        "conflictKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "const": "skip"
+        },
+        "artifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conflictKey",
+        "action",
+        "originalArtifactId",
+        "finalArtifactId"
+      ],
+      "properties": {
+        "conflictKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "const": "rename"
+        },
+        "originalArtifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finalArtifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conflictKey",
+        "action",
+        "selectedSource",
+        "overriddenSources"
+      ],
+      "properties": {
+        "conflictKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "const": "override"
+        },
+        "selectedSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overriddenSources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "action": {
+      "type": "string",
+      "enum": ["skip", "rename", "override"]
+    }
+  }
+}

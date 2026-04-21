@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "omni-context": "./bin/omni-context.js"
+  },
   "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=24.0.0"
@@ -14,7 +17,14 @@
     "format": "biome format --write ."
   },
   "dependencies": {
-    "ajv": "^8.17.1"
+    "@iarna/toml": "^2.2.5",
+    "@inquirer/prompts": "^8.4.1",
+    "@oclif/core": "^4.10.5",
+    "ajv": "^8.17.1",
+    "gray-matter": "^4.0.3",
+    "jsonc-parser": "^3.3.1",
+    "semver": "^7.7.4",
+    "tar": "^7.5.13"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",

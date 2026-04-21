@@ -1,0 +1,10 @@
+{
+  "sha": "1234567890abcdef1234567890abcdef12345678",
+  "tarball_url": "https://api.github.com/repos/affaan-m/everything-claude-code/tarball/1234567890abcdef1234567890abcdef12345678",
+  "commit": {
+    "message": "fixture commit for everything-claude-code",
+    "tree": {
+      "sha": "abcdef1234567890abcdef1234567890abcdef12"
+    }
+  }
+}

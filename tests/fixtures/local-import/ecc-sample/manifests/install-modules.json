@@ -1,0 +1,10 @@
+{
+  "modules": [
+    {
+      "id": "react-patterns",
+      "name": "React Patterns",
+      "version": "1.0.0",
+      "description": "React component organization and state placement guidance."
+    }
+  ]
+}
